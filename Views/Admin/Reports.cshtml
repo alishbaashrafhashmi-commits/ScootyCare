@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Admin Reports";
+}
+
+<div class="container py-5">
+    <h2 style="color:#285B43;font-weight:800;">📊 Platform Reports</h2>
+    <p class="text-muted">Overview of ScootyCare platform activity.</p>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Total Users</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalUsers</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Scooty Owners</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalOwners</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Buyers</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalBuyers</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Registered Scooties</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalScooties</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Service Records</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalServices</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Mileage Records</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalMileageRecords</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h6>Uploaded Documents</h6>
+                <h2 style="color:#285B43;">@ViewBag.TotalDocuments</h2>
+            </div>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn mt-4"
+       style="background:#762D48;color:white;">← Dashboard</a>
+</div>

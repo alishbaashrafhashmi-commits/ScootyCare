@@ -1,0 +1,134 @@
+﻿@model Scotty_Care.Models.ViewModels.RegisterScootyViewModel
+
+@{
+    ViewData["Title"] = "Register My Scooty";
+}
+
+<section class="scooty-register-section">
+    <div class="scooty-register-container">
+
+        <div class="scooty-register-heading">
+            <span class="register-tag">🛵 YOUR RIDE, YOUR PRIDE</span>
+            <h1>Register Your Scooty</h1>
+            <p>Let's add your lovely ride to your ScootyCare family!</p>
+        </div>
+
+        <div class="scooty-form-card">
+
+            <div class="form-intro">
+                <span class="form-scooty-icon">🛵</span>
+                <div>
+                    <h3>Scooty Details</h3>
+                    <p>Fill in your scooty information below.</p>
+                </div>
+            </div>
+
+            <form action="/Owner/RegisterScooty" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label for="RegistrationNumber">Registration Number</label>
+                        <input type="text"
+                               id="RegistrationNumber"
+                               name="RegistrationNumber"
+                               value="@Model.RegistrationNumber"
+                               class="form-control"
+                               placeholder="e.g. LEA-1234" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Company">Company</label>
+                        <input type="text"
+                               id="Company"
+                               name="Company"
+                               value="@Model.Company"
+                               class="form-control"
+                               placeholder="e.g. Honda, Yamaha" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Model">Scooty Model</label>
+                        <input type="text"
+                               id="Model"
+                               name="Model"
+                               value="@Model.Model"
+                               class="form-control"
+                               placeholder="e.g. Honda Activa" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Year">Manufacturing Year</label>
+                        <input type="number"
+                               id="Year"
+                               name="Year"
+                               value="@(Model.Year == 0 ? "" : Model.Year.ToString())"
+                               class="form-control"
+                               placeholder="e.g. 2025" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Color">Color</label>
+                        <input type="text"
+                               id="Color"
+                               name="Color"
+                               value="@Model.Color"
+                               class="form-control"
+                               placeholder="e.g. Forest Green" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="CurrentMileage">Current Mileage</label>
+                        <input type="number"
+                               id="CurrentMileage"
+                               name="CurrentMileage"
+                               value="@Model.CurrentMileage"
+                               step="0.01"
+                               class="form-control"
+                               placeholder="Enter mileage" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label for="SaleStatus">Sale Status</label>
+                        <select id="SaleStatus"
+                                name="SaleStatus"
+                                class="form-select">
+                            <option value="Not For Sale"
+                                    selected="@(Model.SaleStatus == "Not For Sale")">
+                                Not For Sale
+                            </option>
+                            <option value="For Sale"
+                                    selected="@(Model.SaleStatus == "For Sale")">
+                                For Sale
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="register-form-buttons">
+
+                    <a href="/Owner/Index" class="btn-cancel-scooty">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn-save-scooty">
+                        Save My Scooty →
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+        <p class="register-footer-note">
+            💚 Your scooty's details are safely managed with ScootyCare.
+        </p>
+
+    </div>
+</section>

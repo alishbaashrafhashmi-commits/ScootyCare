@@ -1,0 +1,137 @@
+﻿
+@model IEnumerable<Scotty_Care.Models.MileageRecord>
+@using Scotty_Care.Models
+
+@{
+    ViewData["Title"] = "Mileage History";
+    var scooty = ViewBag.Scooty as Scooty;
+}
+
+<section class="mileage-page">
+
+    <div class="mileage-heading">
+
+        <span class="register-tag">📊 YOUR SCOOTY'S JOURNEY</span>
+
+        <h1>Mileage History</h1>
+
+        @if (scooty != null)
+        {
+            <p>
+                @scooty.Company @scooty.Model —
+                @scooty.RegistrationNumber
+            </p>
+        }
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            💚 @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="mileage-current-card">
+
+        <span>🛵 CURRENT ODOMETER READING</span>
+
+        <h2>
+            @(scooty?.CurrentMileage.ToString("N1") ?? "0") km
+        </h2>
+
+    </div>
+
+    <div class="mileage-history-top">
+
+        <h2>Previous Readings</h2>
+
+        <a asp-controller="Mileage"
+           asp-action="AddMileage"
+           asp-route-scootyId="@scooty?.Id"
+           class="btn-save-scooty">
+            + Add New Reading
+        </a>
+
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="mileage-history-grid">
+
+            @foreach (var record in Model)
+            {
+                <div class="mileage-record-card">
+
+                    <div class="mileage-record-icon">📈</div>
+
+                    <span class="mileage-record-date">
+                        @record.ReadingDate.ToString("dd MMM yyyy")
+                    </span>
+
+                    <h2>
+                        @record.Mileage.ToString("N1") km
+                    </h2>
+
+                    <p>
+                        @(string.IsNullOrWhiteSpace(record.Notes)
+                            ? "No additional notes."
+                            : record.Notes)
+                    </p>
+
+                    <div class="my-scooty-buttons">
+
+                        <a asp-controller="Mileage"
+                           asp-action="EditMileage"
+                           asp-route-id="@record.Id"
+                           class="btn-edit-scooty">
+                            ✏️ Edit
+                        </a>
+
+                        <form asp-controller="Mileage"
+                              asp-action="DeleteMileage"
+                              asp-route-id="@record.Id"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to delete this mileage record?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn-delete-scooty">
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="no-scooties">
+
+            <div>📊</div>
+
+            <h3>No Mileage Readings Yet</h3>
+
+            <p>
+                Add your first mileage reading to start tracking.
+            </p>
+
+        </div>
+    }
+
+    <div class="my-scooties-back">
+
+        <a asp-controller="Owner"
+           asp-action="MyScooties">
+            ← Back to My Scooties
+        </a>
+
+    </div>
+
+</section>

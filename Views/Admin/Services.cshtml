@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Scotty_Care.Models.ServiceRecord>
+
+@{
+    ViewData["Title"] = "Manage Services";
+}
+
+<div class="container py-5">
+    <h2 style="color:#285B43;font-weight:800;">🔧 Manage Services</h2>
+    <p class="text-muted">View and manage service records.</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form asp-action="Services" method="get" class="d-flex gap-2 mb-4">
+        <input name="search" value="@ViewBag.Search"
+               class="form-control" placeholder="Search service or registration..." />
+        <button class="btn btn-success">Search</button>
+        <a asp-action="Services" class="btn btn-outline-secondary">Reset</a>
+    </form>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead style="background:#285B43;color:white;">
+                    <tr>
+                        <th>Scooty</th>
+                        <th>Service Type</th>
+                        <th>Date</th>
+                        <th>Cost</th>
+                        <th>Mileage</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@(s.Scooty?.RegistrationNumber ?? "N/A")</td>
+                            <td>@s.ServiceType</td>
+                            <td>@s.ServiceDate.ToShortDateString()</td>
+                            <td>Rs. @s.Cost</td>
+                            <td>@s.Mileage</td>
+                            <td>
+                                <a asp-action="EditService" asp-route-id="@s.Id"
+                                   class="btn btn-sm btn-success">Edit</a>
+
+                                <form asp-action="DeleteService" method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete this service record?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@s.Id" />
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="6" class="text-center p-4">No service records found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn mt-4"
+       style="background:#762D48;color:white;">← Dashboard</a>
+</div>

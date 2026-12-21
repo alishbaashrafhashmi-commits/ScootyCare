@@ -1,0 +1,119 @@
+﻿
+@model Scotty_Care.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="register-section">
+    <div class="register-container">
+
+        <!-- Left Side: Scooty Image -->
+        <div class="register-visual">
+            <div class="visual-content">
+                <span class="visual-tag">WELCOME TO SCOOTYCARE</span>
+                <h1>Your Ride,<br />Our Care.</h1>
+                <p>Everything your scooty needs, all in one place.</p>
+
+              <img src="~/images/Scooty.jpg"
+     alt="Red Scooty"
+     class="register-scooty-image" />
+     alt="Red Scooty"
+     class="register-scooty-image" />
+     alt="Red Scooty"
+     class="register-scooty-image" />
+                     alt="Red Scooty"
+                     class="register-scooty-image" />
+
+                <div class="visual-features">
+                    <div>✓ Easy Scooty Management</div>
+                    <div>✓ Smart Service Tracking</div>
+                    <div>✓ Secure Digital Records</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Registration Form -->
+        <div class="register-form-area">
+            <div class="register-card">
+
+                <div class="register-icon">🛵</div>
+                <h2>Join ScootyCare!</h2>
+                <p class="register-subtitle">
+                    Your journey starts here.
+                </p>
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName"></label>
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Enter your full name" />
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="you@example.com" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password"
+                               class="form-control"
+                               placeholder="Minimum 6 characters" />
+                        <span asp-validation-for="Password"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword"></label>
+                        <input asp-for="ConfirmPassword"
+                               class="form-control"
+                               placeholder="Re-enter password" />
+                        <span asp-validation-for="ConfirmPassword"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Role">I want to join as</label>
+                        <select asp-for="Role" class="form-select">
+                            <option value="Owner">Scooty Owner</option>
+                            <option value="Buyer">Buyer</option>
+                        </select>
+                        <span asp-validation-for="Role"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button type="submit"
+                            class="btn register-submit w-100">
+                        Create My Account →
+                    </button>
+                </form>
+
+                <p class="register-login">
+                    Already have an account?
+                    <a asp-controller="Account"
+                       asp-action="Login">Log In</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

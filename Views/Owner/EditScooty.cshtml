@@ -1,0 +1,128 @@
+﻿@model Scotty_Care.Models.ViewModels.RegisterScootyViewModel
+
+@{
+    ViewData["Title"] = "Edit Scooty";
+    var scootyId = ViewContext.RouteData.Values["id"];
+}
+
+<section class="scooty-register-section">
+    <div class="scooty-register-container">
+
+        <div class="scooty-register-heading">
+            <span class="register-tag">💚 UPDATE YOUR RIDE</span>
+            <h1>Edit Your Scooty</h1>
+            <p>Update your scooty details whenever you need.</p>
+        </div>
+
+        <div class="scooty-form-card">
+
+            <div class="form-intro">
+                <span class="form-scooty-icon">🛵</span>
+                <div>
+                    <h3>Scooty Details</h3>
+                    <p>Make changes to your registered scooty.</p>
+                </div>
+            </div>
+
+            <form action="@Url.Action("EditScooty", "Owner", new { id = scootyId })"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label for="RegistrationNumber">Registration Number</label>
+                        <input type="text" id="RegistrationNumber"
+                               name="RegistrationNumber"
+                               value="@Model.RegistrationNumber"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Company">Company</label>
+                        <input type="text" id="Company"
+                               name="Company"
+                               value="@Model.Company"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Model">Scooty Model</label>
+                        <input type="text" id="Model"
+                               name="Model"
+                               value="@Model.Model"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Year">Manufacturing Year</label>
+                        <input type="number" id="Year"
+                               name="Year"
+                               value="@Model.Year"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="Color">Color</label>
+                        <input type="text" id="Color"
+                               name="Color"
+                               value="@Model.Color"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="CurrentMileage">Current Mileage</label>
+                        <input type="number" id="CurrentMileage"
+                               name="CurrentMileage"
+                               value="@Model.CurrentMileage"
+                               step="0.01"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label for="SaleStatus">Sale Status</label>
+                        <select id="SaleStatus"
+                                name="SaleStatus"
+                                class="form-select">
+
+                            <option value="Not For Sale"
+                                    selected="@(Model.SaleStatus == "Not For Sale")">
+                                Not For Sale
+                            </option>
+
+                            <option value="For Sale"
+                                    selected="@(Model.SaleStatus == "For Sale")">
+                                For Sale
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="register-form-buttons">
+
+                    <a href="/Owner/MyScooties"
+                       class="btn-cancel-scooty">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn-save-scooty">
+                        Update Scooty →
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+        <p class="register-footer-note">
+            💚 Keep your scooty information up to date with ScootyCare.
+        </p>
+
+    </div>
+</section>

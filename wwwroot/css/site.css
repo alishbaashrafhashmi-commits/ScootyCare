@@ -1,0 +1,4203 @@
+
+/* ==============================
+   SCOOTYCARE - GLOBAL DESIGN
+================================ */
+
+:root {
+    --navy: #172c3a;
+    --navy-light: #233e50;
+    --gold: #e9a23b;
+    --gold-dark: #d58c27;
+    --cream: #f8f7f2;
+    --white: #ffffff;
+    --text: #253746;
+    --muted: #75818a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Outfit', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.scooty-navbar {
+    background: var(--white);
+    min-height: 88px;
+    padding: 14px 0;
+    box-shadow: 0 4px 25px rgba(23, 44, 58, 0.06);
+    position: relative;
+    z-index: 1000;
+}
+
+.scooty-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navy) !important;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.brand-highlight {
+    color: var(--gold-dark);
+}
+
+.brand-tagline {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.navbar-nav {
+    gap: 18px;
+}
+
+.scooty-navbar .nav-link {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 10px !important;
+    transition: 0.3s ease;
+}
+
+    .scooty-navbar .nav-link:hover {
+        color: var(--gold-dark);
+    }
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.login-link {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+    .login-link:hover {
+        color: var(--gold-dark);
+    }
+
+.btn-scooty {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 21px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s ease;
+    border: 2px solid var(--navy);
+}
+
+    .btn-scooty:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--navy);
+        transform: translateY(-2px);
+    }
+
+    .btn-scooty span {
+        margin-left: 7px;
+        font-size: 17px;
+    }
+
+.custom-toggler {
+    border: 1px solid #e4e8eb;
+    padding: 8px;
+    border-radius: 9px;
+}
+
+    .custom-toggler:focus {
+        box-shadow: none;
+    }
+
+/* ==============================
+   FOOTER
+================================ */
+
+.scooty-footer {
+    background: var(--navy);
+    color: white;
+    padding: 65px 0 0;
+    margin-top: 65px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.footer-description {
+    color: #bdc8ce;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 340px;
+}
+
+.scooty-footer h5 {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 13px;
+    }
+
+    .footer-links a,
+    .footer-contact {
+        color: #bdc8ce;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+        .footer-links a:hover,
+        .footer-contact:hover {
+            color: var(--gold);
+            padding-left: 4px;
+        }
+
+.footer-contact {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.footer-bottom {
+    margin-top: 45px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255,255,255,0.13);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+    .footer-bottom p {
+        color: #bdc8ce;
+        font-size: 12px;
+        margin: 0;
+    }
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 991px) {
+
+    .scooty-navbar .navbar-collapse {
+        padding: 20px 0 10px;
+    }
+
+    .navbar-nav {
+        gap: 3px;
+    }
+
+    .navbar-actions {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #eeeeee;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .scooty-navbar {
+        min-height: 75px;
+    }
+
+    .scooty-brand {
+        font-size: 21px;
+    }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 23px;
+    }
+
+    .scooty-footer {
+        padding-top: 45px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   SCOOTYCARE PREMIUM HOMEPAGE
+========================================== */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background: #f8f7f2;
+    padding: 90px 0 100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    background: #fff0d8;
+    color: #9c681e;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 27px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #e9a23b;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(233,162,59,.15);
+}
+
+.hero-content h1 {
+    color: #172c3a;
+    font-size: clamp(45px, 5.4vw, 73px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2.8px;
+    margin-bottom: 24px;
+}
+
+    .hero-content h1 span {
+        display: block;
+        color: #e9a23b;
+    }
+
+.hero-description {
+    color: #71808a;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 490px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: #172c3a;
+    color: white;
+    padding: 15px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+    .btn-hero-primary:hover {
+        background: #e9a23b;
+        color: #172c3a;
+        transform: translateY(-4px);
+    }
+
+.btn-hero-secondary {
+    padding: 15px 23px;
+    border: 1px solid #dce0df;
+    color: #172c3a;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+    .btn-hero-secondary:hover {
+        background: white;
+        border-color: #e9a23b;
+        color: #172c3a;
+    }
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 39px;
+}
+
+.trust-avatars {
+    display: flex;
+}
+
+    .trust-avatars span {
+        width: 37px;
+        height: 37px;
+        background: white;
+        border: 2px solid #f8f7f2;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: -6px;
+        font-size: 16px;
+    }
+
+        .trust-avatars span:first-child {
+            margin-left: 0;
+        }
+
+.hero-trust strong,
+.hero-trust small {
+    display: block;
+}
+
+.hero-trust strong {
+    color: #172c3a;
+    font-size: 12px;
+}
+
+.hero-trust small {
+    color: #849099;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* HERO IMAGE */
+
+.hero-image-wrapper {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image-glow {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    background: #f1d9af;
+    opacity: .55;
+}
+
+.hero-scooty-image {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 35% 35% 25px 25px;
+    box-shadow: 0 25px 60px rgba(23,44,58,.16);
+    z-index: 1;
+}
+
+.hero-floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: white;
+    padding: 13px 17px;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(23,44,58,.13);
+    z-index: 3;
+}
+
+    .hero-floating-card > span {
+        font-size: 25px;
+    }
+
+    .hero-floating-card strong,
+    .hero-floating-card small {
+        display: block;
+    }
+
+    .hero-floating-card strong {
+        color: #172c3a;
+        font-size: 12px;
+    }
+
+    .hero-floating-card small {
+        color: #8b969d;
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+.floating-top {
+    top: 27px;
+    left: -25px;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.floating-bottom {
+    right: -20px;
+    bottom: 25px;
+    animation: floatCard 4s ease-in-out infinite 1s;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.hero-image-label {
+    position: absolute;
+    bottom: 75px;
+    left: 30px;
+    z-index: 2;
+    color: white;
+    text-shadow: 0 2px 12px rgba(0,0,0,.65);
+}
+
+    .hero-image-label span,
+    .hero-image-label strong {
+        display: block;
+    }
+
+    .hero-image-label span {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .hero-image-label strong {
+        font-family: 'Outfit', sans-serif;
+        font-size: 30px;
+    }
+
+.hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decoration-one {
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(233,162,59,.3);
+    top: -100px;
+    left: 35%;
+}
+
+.decoration-two {
+    width: 120px;
+    height: 120px;
+    background: rgba(233,162,59,.07);
+    bottom: -50px;
+    right: 35%;
+}
+
+/* HIGHLIGHTS */
+
+.highlight-strip {
+    background: white;
+    padding: 25px 0;
+    border-bottom: 1px solid #efeee9;
+}
+
+    .highlight-strip .col-6 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .highlight-strip span {
+        font-size: 22px;
+    }
+
+    .highlight-strip strong {
+        color: #263b49;
+        font-size: 12px;
+    }
+
+/* SECTION HEADING */
+
+.features-section,
+.steps-section {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    color: #c58b32;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    color: #172c3a;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+}
+
+    .section-heading h2 span,
+    .about-content h2 span {
+        color: #e9a23b;
+    }
+
+.section-heading p {
+    color: #7d8990;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* FEATURE CARDS */
+
+.feature-card {
+    height: 100%;
+    min-height: 300px;
+    padding: 27px 23px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: .35s ease;
+    border: 1px solid transparent;
+}
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(23,44,58,.10);
+    }
+
+.feature-card-yellow {
+    background: #fff4dc;
+    border-color: #f8e8c6;
+}
+
+.feature-card-purple {
+    background: #f0eaff;
+    border-color: #e5dcff;
+}
+
+.feature-card-green {
+    background: #e9f5e9;
+    border-color: #d9ead9;
+}
+
+.feature-card-pink {
+    background: #ffebec;
+    border-color: #f8dfe1;
+}
+
+.feature-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.8);
+    border-radius: 17px;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.feature-number {
+    position: absolute;
+    right: 20px;
+    top: 24px;
+    color: rgba(23,44,58,.25);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.feature-card h4 {
+    color: #172c3a;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #71808a;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.feature-card a {
+    color: #172c3a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 100px 0;
+    background: #f8f7f2;
+}
+
+.about-visual {
+    position: relative;
+    padding: 0 25px 25px 0;
+}
+
+.about-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 20px 45px rgba(23,44,58,.13);
+}
+
+.about-sticker {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 20px 24px;
+    background: #e9a23b;
+    color: #172c3a;
+    border-radius: 17px;
+    box-shadow: 0 12px 30px rgba(23,44,58,.15);
+}
+
+    .about-sticker span,
+    .about-sticker strong {
+        display: block;
+    }
+
+    .about-sticker span {
+        font-size: 24px;
+        margin-bottom: 7px;
+    }
+
+    .about-sticker strong {
+        font-family: 'Outfit', sans-serif;
+        font-size: 17px;
+    }
+
+.about-content {
+    padding-left: 40px;
+}
+
+    .about-content h2 {
+        margin-bottom: 22px;
+    }
+
+    .about-content p {
+        color: #78858d;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+.about-points {
+    margin-top: 25px;
+}
+
+    .about-points div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #344a58;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .about-points span {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #e5f3e5;
+        color: #32864b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+    }
+
+/* HOW IT WORKS */
+
+.steps-section {
+    background: #fff;
+}
+
+.step-card {
+    position: relative;
+    height: 100%;
+    text-align: center;
+    padding: 35px 25px;
+    background: #f8f7f2;
+    border-radius: 20px;
+    transition: .3s ease;
+}
+
+    .step-card:hover {
+        transform: translateY(-7px);
+        background: #fff4dc;
+    }
+
+.step-number {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: #d9d9d2;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.step-emoji {
+    font-size: 42px;
+    margin: 15px 0 22px;
+}
+
+.step-card h4 {
+    color: #172c3a;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #78858d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+
+.cta-section {
+    padding: 30px 0 90px;
+    background: white;
+}
+
+.cta-box {
+    position: relative;
+    overflow: hidden;
+    background: #172c3a;
+    border-radius: 28px;
+    padding: 75px 25px;
+    text-align: center;
+    color: white;
+}
+
+    .cta-box > span {
+        color: #e9a23b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .cta-box h2 {
+        font-size: clamp(35px, 5vw, 55px);
+        line-height: 1.2;
+        font-weight: 800;
+        margin: 20px 0;
+    }
+
+        .cta-box h2 em {
+            color: #e9a23b;
+            font-style: normal;
+        }
+
+    .cta-box p {
+        color: #c2cbd0;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+.cta-button {
+    background: #e9a23b;
+    color: #172c3a;
+    border-radius: 12px;
+    padding: 15px 27px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+    .cta-button:hover {
+        background: white;
+        color: #172c3a;
+        transform: translateY(-3px);
+    }
+
+.cta-decoration {
+    position: absolute;
+    right: 9%;
+    top: 10%;
+    font-size: 65px;
+    color: rgba(233,162,59,.22);
+}
+
+/* RESPONSIVE HOMEPAGE */
+
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 65px 0;
+    }
+
+    .hero-image-wrapper {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .about-content {
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 55px 0;
+    }
+
+    .hero-content h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-image-wrapper {
+        min-height: 330px;
+    }
+
+    .hero-scooty-image {
+        height: 300px;
+    }
+
+    .hero-image-glow {
+        width: 270px;
+        height: 270px;
+    }
+
+    .floating-top {
+        left: -5px;
+        top: 10px;
+    }
+
+    .floating-bottom {
+        right: -5px;
+        bottom: 10px;
+    }
+
+    .hero-floating-card {
+        padding: 10px;
+    }
+
+    .hero-image-label {
+        bottom: 45px;
+        left: 15px;
+    }
+
+        .hero-image-label strong {
+            font-size: 23px;
+        }
+
+    .features-section,
+    .about-section,
+    .steps-section {
+        padding: 65px 0;
+    }
+
+    .about-image {
+        height: 310px;
+    }
+
+    .cta-box {
+        padding: 55px 18px;
+    }
+}
+
+/* =========================================
+   SCOOTYCARE - PLAYFUL GEN Z THEME
+========================================= */
+
+:root {
+    --sc-purple: #7555D9;
+    --sc-purple-light: #EEE8FF;
+    --sc-peach: #FF9A8B;
+    --sc-mint: #B9E8D0;
+    --sc-yellow: #FFE38B;
+    --sc-cream: #FFF8F0;
+    --sc-dark: #30234A;
+    --sc-text: #645B70;
+    --sc-white: #FFFFFF;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--sc-cream);
+    color: var(--sc-dark);
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255,255,255,.94) !important;
+    border-bottom: 1px solid #F1E9F7 !important;
+    padding: 17px 0 !important;
+    box-shadow: 0 5px 25px rgba(91,65,130,.05);
+}
+
+.navbar-brand {
+    color: var(--sc-purple) !important;
+    font-weight: 900 !important;
+    font-size: 25px !important;
+}
+
+.navbar .nav-link {
+    color: var(--sc-dark) !important;
+    font-weight: 700;
+    transition: .25s;
+}
+
+    .navbar .nav-link:hover {
+        color: var(--sc-purple) !important;
+        transform: translateY(-2px);
+    }
+
+/* HERO */
+
+.hero-section {
+    background: radial-gradient(circle at 8% 15%, #F1E8FF 0, transparent 25%), radial-gradient(circle at 90% 85%, #FFE8DE 0, transparent 28%), var(--sc-cream);
+    padding: 90px 0 105px;
+}
+
+.hero-badge {
+    background: #EEE7FF;
+    color: #7150C9;
+    border: 1px solid #DED1FF;
+    border-radius: 50px;
+    padding: 12px 19px;
+    letter-spacing: 1px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.pulse-dot {
+    background: #8A69E9;
+}
+
+.hero-content h1 {
+    color: var(--sc-dark);
+    font-size: clamp(46px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+    .hero-content h1 span {
+        color: var(--sc-purple);
+        position: relative;
+    }
+
+.hero-description {
+    color: var(--sc-text);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.btn-hero-primary {
+    background: var(--sc-purple);
+    color: white;
+    border-radius: 50px;
+    padding: 16px 27px;
+    box-shadow: 0 9px 20px rgba(117,85,217,.22);
+}
+
+    .btn-hero-primary:hover {
+        background: var(--sc-peach);
+        color: var(--sc-dark);
+        transform: translateY(-5px) rotate(-1deg);
+    }
+
+.btn-hero-secondary {
+    background: white;
+    border: 2px solid #E8DFFF;
+    border-radius: 50px;
+    color: var(--sc-purple);
+}
+
+    .btn-hero-secondary:hover {
+        background: var(--sc-yellow);
+        border-color: var(--sc-yellow);
+        color: var(--sc-dark);
+        transform: translateY(-4px);
+    }
+
+/* HERO PHOTO */
+
+.hero-image-wrapper {
+    min-height: 450px;
+}
+
+.hero-image-glow {
+    width: 410px;
+    height: 410px;
+    background: #DCCBFF;
+    opacity: .7;
+}
+
+.hero-scooty-image {
+    border-radius: 45px 45px 100px 45px;
+    border: 9px solid white;
+    box-shadow: 0 25px 60px rgba(117,85,217,.18);
+    transform: rotate(2deg);
+    transition: .4s;
+}
+
+.hero-image-wrapper:hover .hero-scooty-image {
+    transform: rotate(0deg) scale(1.025);
+}
+
+.hero-floating-card {
+    border: 2px solid #F3EAFE;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(117,85,217,.13);
+}
+
+.floating-top {
+    background: #FFF0D9;
+}
+
+.floating-bottom {
+    background: #E3F7EC;
+}
+
+.hero-image-label {
+    background: rgba(48,35,74,.35);
+    padding: 13px 17px;
+    border-radius: 15px;
+}
+
+/* HIGHLIGHTS */
+
+.highlight-strip {
+    background: #FFFFFF;
+    border-top: 1px solid #F3E9FF;
+    border-bottom: 1px solid #F3E9FF;
+    padding: 30px 0;
+}
+
+    .highlight-strip .col-6 {
+        transition: .3s;
+    }
+
+        .highlight-strip .col-6:hover {
+            transform: translateY(-5px);
+        }
+
+    .highlight-strip span {
+        background: #F0E9FF;
+        width: 43px;
+        height: 43px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+/* SECTION HEADINGS */
+
+.features-section,
+.steps-section {
+    background: var(--sc-cream);
+}
+
+.section-eyebrow {
+    color: var(--sc-purple);
+    background: #EEE8FF;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    color: var(--sc-dark);
+    font-weight: 900;
+}
+
+    .section-heading h2 span,
+    .about-content h2 span {
+        color: var(--sc-purple);
+    }
+
+/* COLORFUL FEATURE CARDS */
+
+.feature-card {
+    border-radius: 27px;
+    padding: 28px 23px;
+    border: 2px solid rgba(255,255,255,.9);
+    transition: .35s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-12px) rotate(-1deg);
+        box-shadow: 0 20px 40px rgba(91,65,130,.13);
+    }
+
+.feature-card-yellow {
+    background: #FFF0C5;
+}
+
+.feature-card-purple {
+    background: #EAE2FF;
+}
+
+.feature-card-green {
+    background: #DDF5E8;
+}
+
+.feature-card-pink {
+    background: #FFE3E0;
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    background: white;
+    font-size: 31px;
+    box-shadow: 0 7px 18px rgba(91,65,130,.07);
+    transition: .3s;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-12deg) scale(1.1);
+}
+
+.feature-number {
+    color: rgba(48,35,74,.30);
+}
+
+.feature-card h4 {
+    color: var(--sc-dark);
+    font-weight: 900;
+}
+
+.feature-card p {
+    color: #746A7D;
+}
+
+.feature-card a {
+    color: var(--sc-purple);
+    text-decoration: none;
+    font-weight: 900;
+}
+
+    .feature-card a:hover {
+        color: #E56F70;
+    }
+
+/* ABOUT */
+
+.about-section {
+    background: radial-gradient(circle at 90% 10%, #F8D9DE 0, transparent 25%), #F0E9FF;
+}
+
+.about-image {
+    border: 9px solid white;
+    border-radius: 35px;
+    box-shadow: 0 20px 45px rgba(117,85,217,.15);
+}
+
+.about-sticker {
+    background: var(--sc-yellow);
+    color: var(--sc-dark);
+    border: 6px solid white;
+    border-radius: 23px;
+    transform: rotate(4deg);
+    transition: .3s;
+}
+
+    .about-sticker:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+.about-points span {
+    background: #D8F3E3;
+    color: #27875B;
+}
+
+/* STEPS */
+
+.steps-section {
+    background: #FFF8F0;
+}
+
+.step-card {
+    background: white;
+    border: 2px solid #F1E9FF;
+    border-radius: 27px;
+    box-shadow: 0 8px 25px rgba(91,65,130,.04);
+    transition: .35s;
+}
+
+    .step-card:hover {
+        background: #F0E9FF;
+        border-color: #DCCBFF;
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+.step-number {
+    color: #B9A4EF;
+    font-size: 15px;
+}
+
+.step-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: #FFF0D9;
+    border-radius: 27px;
+    font-size: 40px;
+}
+
+.step-card h4 {
+    color: var(--sc-dark);
+    font-weight: 900;
+}
+
+/* CTA */
+
+.cta-section {
+    background: #FFF8F0;
+}
+
+.cta-box {
+    background: radial-gradient(circle at 5% 10%, rgba(255,227,139,.22), transparent 25%), radial-gradient(circle at 95% 90%, rgba(255,154,139,.28), transparent 28%), #7555D9;
+    border: 8px solid white;
+    border-radius: 35px;
+    box-shadow: 0 20px 50px rgba(117,85,217,.18);
+}
+
+    .cta-box > span {
+        color: var(--sc-yellow);
+    }
+
+    .cta-box h2 {
+        color: white;
+        font-weight: 900;
+    }
+
+        .cta-box h2 em {
+            color: var(--sc-yellow);
+        }
+
+.cta-button {
+    background: var(--sc-yellow);
+    color: var(--sc-dark);
+    border-radius: 50px;
+    padding: 16px 30px;
+    box-shadow: 0 8px 20px rgba(48,35,74,.15);
+}
+
+    .cta-button:hover {
+        background: white;
+        color: var(--sc-purple);
+        transform: translateY(-5px);
+    }
+
+.cta-decoration {
+    color: rgba(255,255,255,.25);
+}
+
+/* FOOTER */
+
+footer,
+.footer {
+    background: #30234A !important;
+    color: #F5EFFF !important;
+    border-top: none !important;
+}
+
+    footer a,
+    .footer a {
+        color: #FFE38B !important;
+        text-decoration: none;
+    }
+
+        footer a:hover,
+        .footer a:hover {
+            color: #FF9A8B !important;
+        }
+
+/* LITTLE DETAILS */
+
+::selection {
+    background: #DCCBFF;
+    color: #30234A;
+}
+
+a {
+    transition: .25s ease;
+}
+
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 46px;
+    }
+
+    .hero-section {
+        padding: 55px 0;
+    }
+
+    .hero-image-wrapper {
+        min-height: 330px;
+    }
+
+    .hero-scooty-image {
+        height: 300px;
+    }
+
+    .hero-image-glow {
+        width: 270px;
+        height: 270px;
+    }
+
+    .features-section,
+    .about-section,
+    .steps-section {
+        padding: 65px 0;
+    }
+
+    .cta-box {
+        border-radius: 25px;
+        padding: 50px 17px;
+    }
+}
+
+/* SCOOTYCARE - NEW DARK TEAL THEME */
+
+:root {
+    --sc-purple: #174B4F;
+    --sc-purple-light: #DDF3E9;
+    --sc-dark: #173B3D;
+    --sc-text: #647879;
+    --sc-peach: #FF9A8B;
+    --sc-mint: #B9E8D0;
+    --sc-yellow: #FFE38B;
+    --sc-cream: #FFF8F0;
+}
+
+/* Replace purple backgrounds */
+.hero-section {
+    background: radial-gradient(circle at 8% 15%, #DDF3E9 0, transparent 25%), radial-gradient(circle at 90% 85%, #FFE8DE 0, transparent 28%), var(--sc-cream);
+}
+
+.hero-content h1 span {
+    color: #174B4F;
+}
+
+.hero-badge,
+.section-eyebrow {
+    background: #DDF3E9;
+    color: #174B4F;
+    border-color: #B9E8D0;
+}
+
+.pulse-dot {
+    background: #174B4F;
+}
+
+.btn-hero-primary {
+    background: #174B4F;
+    color: white;
+}
+
+    .btn-hero-primary:hover {
+        background: #FF9A8B;
+        color: #173B3D;
+    }
+
+.btn-hero-secondary {
+    color: #174B4F;
+    border-color: #B9E8D0;
+}
+
+    .btn-hero-secondary:hover {
+        background: #FFE38B;
+        color: #173B3D;
+    }
+
+.hero-image-glow {
+    background: #B9E8D0;
+}
+
+.hero-scooty-image {
+    box-shadow: 0 25px 60px rgba(23,75,79,.16);
+}
+
+.feature-card-purple {
+    background: #DDF3E9;
+}
+
+.feature-card a,
+.feature-card a:hover {
+    color: #174B4F;
+}
+
+.feature-icon {
+    color: #174B4F;
+}
+
+.about-section {
+    background: radial-gradient(circle at 90% 10%, #FFE0D9 0, transparent 25%), #E4F5EC;
+}
+
+.about-sticker {
+    background: #FFE38B;
+}
+
+.about-points span {
+    background: #B9E8D0;
+    color: #174B4F;
+}
+
+.step-card:hover {
+    background: #E5F5EC;
+    border-color: #B9E8D0;
+}
+
+.step-number {
+    color: #4A9690;
+}
+
+.cta-box {
+    background: radial-gradient(circle at 5% 10%, rgba(255,227,139,.3), transparent 25%), radial-gradient(circle at 95% 90%, rgba(255,154,139,.3), transparent 28%), #174B4F;
+}
+
+    .cta-box > span {
+        color: #FFE38B;
+    }
+
+.cta-button {
+    background: #FFE38B;
+    color: #173B3D;
+}
+
+footer,
+.footer {
+    background: #173B3D !important;
+}
+
+    footer a,
+    .footer a {
+        color: #FFE38B !important;
+    }
+
+::selection {
+    background: #B9E8D0;
+    color: #173B3D;
+}
+
+/* SCOOTYCARE - FOREST GREEN & MAROON THEME */
+
+:root {
+    --sc-purple: #285B43;
+    --sc-purple-light: #E5F0E5;
+    --sc-dark: #432536;
+    --sc-text: #74616A;
+    --sc-peach: #E8B9C4;
+    --sc-mint: #A8C9A5;
+    --sc-yellow: #F2D68B;
+    --sc-cream: #FFF7ED;
+}
+
+/* Main backgrounds */
+body {
+    background: #FFF7ED;
+    color: #432536;
+}
+
+.hero-section {
+    background: radial-gradient(circle at 8% 15%, #E5F0E5 0, transparent 28%), radial-gradient(circle at 90% 85%, #F5E0E5 0, transparent 28%), #FFF7ED;
+}
+
+.hero-content h1,
+.section-heading h2,
+.about-content h2 {
+    color: #432536;
+}
+
+    .hero-content h1 span,
+    .section-heading h2 span,
+    .about-content h2 span {
+        color: #285B43;
+    }
+
+/* Navbar */
+.navbar-brand {
+    color: #285B43 !important;
+}
+
+.navbar .nav-link:hover {
+    color: #762D48 !important;
+}
+
+/* Buttons */
+.btn-hero-primary {
+    background: #285B43;
+    color: white;
+}
+
+    .btn-hero-primary:hover {
+        background: #762D48;
+        color: white;
+    }
+
+.btn-hero-secondary {
+    color: #762D48;
+    border-color: #E8B9C4;
+}
+
+    .btn-hero-secondary:hover {
+        background: #E8B9C4;
+        color: #432536;
+    }
+
+/* Labels */
+.hero-badge,
+.section-eyebrow {
+    background: #E5F0E5;
+    color: #285B43;
+    border-color: #A8C9A5;
+}
+
+.pulse-dot {
+    background: #285B43;
+}
+
+/* Image decorations */
+.hero-image-glow {
+    background: #A8C9A5;
+}
+
+.hero-scooty-image {
+    box-shadow: 0 25px 60px rgba(40,91,67,.17);
+}
+
+/* Feature cards */
+.feature-card-purple {
+    background: #E5F0E5;
+}
+
+.feature-card-pink {
+    background: #F8E5E9;
+}
+
+.feature-card a {
+    color: #762D48;
+}
+
+    .feature-card a:hover {
+        color: #285B43;
+    }
+
+/* About */
+.about-section {
+    background: radial-gradient(circle at 90% 10%, #F5DDE3 0, transparent 27%), #E5F0E5;
+}
+
+.about-sticker {
+    background: #F2D68B;
+    color: #432536;
+}
+
+.about-points span {
+    background: #D7E9D5;
+    color: #285B43;
+}
+
+/* Steps */
+.step-card:hover {
+    background: #E5F0E5;
+    border-color: #A8C9A5;
+}
+
+.step-number {
+    color: #762D48;
+}
+
+/* CTA */
+.cta-box {
+    background: radial-gradient(circle at 5% 10%, rgba(242,214,139,.2), transparent 25%), radial-gradient(circle at 95% 90%, rgba(232,185,196,.25), transparent 28%), #285B43;
+}
+
+    .cta-box > span {
+        color: #F2D68B;
+    }
+
+.cta-button {
+    background: #F2D68B;
+    color: #432536;
+}
+
+    .cta-button:hover {
+        background: #E8B9C4;
+        color: #432536;
+    }
+
+/* Footer */
+footer,
+.footer {
+    background: #432536 !important;
+    color: #FFF7ED !important;
+}
+
+    footer a,
+    .footer a {
+        color: #E8B9C4 !important;
+    }
+
+/* Selection */
+::selection {
+    background: #E8B9C4;
+    color: #432536;
+}
+
+.auth-section {
+    background: #FFF7ED;
+    min-height: 85vh;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 490px;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(40, 91, 67, 0.12);
+    border: 1px solid #E5F0E5;
+}
+
+.auth-icon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    color: #285B43;
+    font-weight: 800;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #74616A;
+    margin-bottom: 30px;
+}
+
+.auth-card label {
+    color: #432536;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+    border: 1px solid #E5D9D9;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+    .auth-card .form-control:focus,
+    .auth-card .form-select:focus {
+        border-color: #285B43;
+        box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.12);
+    }
+
+.auth-card .btn-scooty {
+    background: #285B43;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+    .auth-card .btn-scooty:hover {
+        background: #762D48;
+        color: white;
+    }
+
+.auth-login {
+    text-align: center;
+    margin-top: 23px;
+    color: #74616A;
+}
+
+    .auth-login a {
+        color: #762D48;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+/* SCOOTYCARE REGISTRATION DESIGN */
+
+.register-section {
+    background: #FFF7ED;
+    min-height: 90vh;
+    padding: 45px 25px;
+}
+
+.register-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(40, 91, 67, 0.12);
+}
+
+/* LEFT IMAGE AREA */
+
+.register-visual {
+    background: linear-gradient(145deg, #E5F0E5, #FFF7ED);
+    padding: 55px 40px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.visual-content {
+    width: 100%;
+}
+
+.visual-tag {
+    background: #285B43;
+    color: white;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.visual-content h1 {
+    color: #285B43;
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    margin-top: 25px;
+}
+
+.visual-content p {
+    color: #74616A;
+    font-size: 16px;
+}
+
+.register-scooty-image {
+    width: 100%;
+    max-width: 390px;
+    height: 290px;
+    object-fit: contain;
+    margin: 20px auto;
+    display: block;
+}
+
+.visual-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #285B43;
+    font-weight: 600;
+}
+
+/* RIGHT FORM AREA */
+
+.register-form-area {
+    padding: 45px 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.register-icon {
+    text-align: center;
+    font-size: 35px;
+}
+
+.register-card h2 {
+    color: #285B43;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 34px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #74616A;
+    margin-bottom: 25px;
+}
+
+.register-card label {
+    color: #432536;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.register-card .form-control,
+.register-card .form-select {
+    border: 1px solid #E5D9D9;
+    border-radius: 11px;
+    padding: 11px 13px;
+}
+
+    .register-card .form-control:focus,
+    .register-card .form-select:focus {
+        border-color: #285B43;
+        box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.12);
+    }
+
+.register-submit {
+    background: #762D48;
+    color: white;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+    .register-submit:hover {
+        background: #285B43;
+        color: white;
+    }
+
+.register-login {
+    text-align: center;
+    margin-top: 22px;
+    color: #74616A;
+}
+
+    .register-login a {
+        color: #762D48;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    .register-container {
+        grid-template-columns: 1fr;
+    }
+
+    .register-visual {
+        padding: 35px 25px;
+    }
+
+    .visual-content h1 {
+        font-size: 38px;
+    }
+
+    .register-scooty-image {
+        height: 220px;
+    }
+
+    .register-form-area {
+        padding: 35px 25px;
+    }
+}
+
+/* SCOOTYCARE LOGIN PAGE */
+
+.login-section {
+    background: #FFF7ED;
+    min-height: 90vh;
+    padding: 45px 25px;
+}
+
+.login-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(40, 91, 67, 0.12);
+}
+
+.login-visual {
+    background: linear-gradient(145deg, #E5F0E5, #FFF7ED);
+    padding: 55px 40px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.login-visual-content {
+    width: 100%;
+}
+
+.login-tag {
+    background: #285B43;
+    color: white;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-visual h1 {
+    color: #285B43;
+    font-family: 'Outfit', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    margin-top: 25px;
+}
+
+.login-visual p {
+    color: #74616A;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.login-scooty-image {
+    width: 100%;
+    max-width: 390px;
+    height: 280px;
+    object-fit: contain;
+    margin: 15px auto;
+    display: block;
+}
+
+.login-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #285B43;
+    font-weight: 600;
+}
+
+.login-form-area {
+    padding: 45px 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-icon {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.login-card h2 {
+    color: #285B43;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 34px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #74616A;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    color: #432536;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.login-card .form-control {
+    border: 1px solid #E5D9D9;
+    border-radius: 11px;
+    padding: 12px 13px;
+}
+
+    .login-card .form-control:focus {
+        border-color: #285B43;
+        box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.12);
+    }
+
+.login-remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0 22px;
+}
+
+    .login-remember input {
+        accent-color: #285B43;
+        width: 16px;
+        height: 16px;
+    }
+
+    .login-remember label {
+        margin: 0;
+        font-size: 14px;
+    }
+
+.login-submit {
+    width: 100%;
+    background: #762D48;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+    .login-submit:hover {
+        background: #285B43;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.login-register {
+    text-align: center;
+    margin-top: 25px;
+    color: #74616A;
+}
+
+    .login-register a {
+        color: #762D48;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .login-register a:hover {
+            color: #285B43;
+        }
+
+@media (max-width: 850px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        padding: 35px 25px;
+    }
+
+        .login-visual h1 {
+            font-size: 36px;
+        }
+
+    .login-scooty-image {
+        height: 220px;
+    }
+
+    .login-form-area {
+        padding: 35px 25px;
+    }
+}
+
+/* =========================================
+   SCOOTYCARE MODERN LOGIN PAGE
+   Forest Green + Maroon + Cream
+========================================= */
+
+.login-page {
+    --login-green: #145638;
+    --login-dark-green: #0D422B;
+    --login-maroon: #86143D;
+    --login-cream: #FFF7E8;
+    --login-text: #514D52;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--login-cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.login-main {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 850px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* BACKGROUND DECORATIONS */
+
+.login-decoration {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decoration-top {
+    top: -190px;
+    right: -80px;
+    background: var(--login-green);
+    box-shadow: -45px 55px 0 -10px var(--login-maroon);
+}
+
+.decoration-bottom {
+    bottom: -210px;
+    left: -100px;
+    background: var(--login-maroon);
+    box-shadow: 65px -40px 0 -10px var(--login-green);
+}
+
+/* LEFT RIDER SECTION */
+
+.login-left {
+    min-height: 760px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.login-slogan {
+    position: absolute;
+    top: 35px;
+    left: 5%;
+    z-index: 3;
+    color: var(--login-dark-green);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 3vw, 45px);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.15;
+    transform: rotate(-5deg);
+}
+
+.login-rider-image {
+    width: 115%;
+    max-width: 790px;
+    height: 760px;
+    object-fit: contain;
+    object-position: center bottom;
+    position: relative;
+    z-index: 2;
+    margin-left: -5%;
+    filter: drop-shadow(0 18px 20px rgba(36, 48, 38, 0.12));
+}
+
+.login-left-caption {
+    position: absolute;
+    bottom: 15px;
+    left: 8%;
+    z-index: 3;
+    color: var(--login-green);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+    .login-left-caption span {
+        font-size: 24px;
+        margin-right: 8px;
+    }
+
+/* RIGHT LOGIN CARD */
+
+.login-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 650px;
+    min-height: 790px;
+    padding: 30px 55px;
+    background: #FFFFFF;
+    border-radius: 35px;
+    box-shadow: 0 20px 55px rgba(44, 66, 48, 0.12);
+    position: relative;
+    z-index: 4;
+}
+
+/* TOP BAR */
+
+.login-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    margin-bottom: 25px;
+}
+
+.login-language {
+    color: #777;
+    font-size: 14px;
+}
+
+.login-register-btn {
+    text-decoration: none;
+    color: var(--login-green);
+    border: 1.5px solid var(--login-green);
+    padding: 9px 25px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+    .login-register-btn:hover {
+        background: var(--login-green);
+        color: white;
+    }
+
+/* BRAND */
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.login-brand-icon {
+    font-size: 43px;
+    line-height: 1.2;
+}
+
+.login-brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+    .login-brand-name span:first-child {
+        color: var(--login-maroon);
+    }
+
+    .login-brand-name span:last-child {
+        color: var(--login-green);
+    }
+
+.login-brand-line {
+    width: 190px;
+    height: 5px;
+    margin: 10px auto 0;
+    background: var(--login-maroon);
+    border-radius: 50%;
+    transform: rotate(-3deg);
+}
+
+/* HEADING */
+
+.login-heading {
+    text-align: center;
+    margin: 22px 0 30px;
+}
+
+    .login-heading h1 {
+        color: var(--login-green);
+        font-family: 'Outfit', sans-serif;
+        font-size: 43px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .login-heading p {
+        color: var(--login-text);
+        font-size: 16px;
+        margin: 0;
+    }
+
+/* INPUT FIELDS */
+
+.login-input-group {
+    display: flex;
+    align-items: center;
+    height: 65px;
+    border: 1.5px solid #DEDCDC;
+    border-radius: 15px;
+    margin-bottom: 9px;
+    padding: 0 17px;
+    background: #FFFEFD;
+    transition: 0.25s;
+}
+
+    .login-input-group:focus-within {
+        border-color: var(--login-green);
+        box-shadow: 0 0 0 3px rgba(20, 86, 56, 0.09);
+    }
+
+.login-input-icon {
+    color: var(--login-green);
+    font-size: 25px;
+    width: 42px;
+    flex-shrink: 0;
+}
+
+.login-input-group input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 15px;
+}
+
+    .login-input-group input::placeholder {
+        color: #999;
+    }
+
+.password-toggle {
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.login-field-error {
+    display: block;
+    font-size: 12px;
+    margin: 0 0 8px 5px;
+}
+
+.login-validation {
+    font-size: 13px;
+}
+
+/* REMEMBER AND FORGOT */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 23px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .remember-option input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--login-green);
+    }
+
+.forgot-password {
+    color: var(--login-maroon);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* SIGN IN BUTTON */
+
+.login-submit-btn {
+    width: 100%;
+    height: 63px;
+    border: none;
+    border-radius: 14px;
+    background: var(--login-maroon);
+    color: white;
+    font-size: 19px;
+    font-weight: 700;
+    box-shadow: 0 9px 18px rgba(134, 20, 61, 0.19);
+    transition: 0.3s;
+}
+
+    .login-submit-btn span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        margin-left: 10px;
+        border-radius: 50%;
+        background: white;
+        color: var(--login-maroon);
+    }
+
+    .login-submit-btn:hover {
+        background: var(--login-green);
+        transform: translateY(-2px);
+    }
+
+/* DIVIDER */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 20px;
+}
+
+    .login-divider span {
+        height: 1px;
+        background: #DEDEDE;
+        flex: 1;
+    }
+
+    .login-divider p {
+        margin: 0;
+        color: #666;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+/* SOCIAL ICONS */
+
+.login-socials {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+}
+
+.social-icon {
+    width: 51px;
+    height: 51px;
+    border: 1px solid #E8E4E4;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.06);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.google-icon {
+    color: #4285F4;
+}
+
+.twitter-icon {
+    color: #1DA1F2;
+}
+
+.facebook-icon {
+    color: #1877F2;
+}
+
+.apple-icon {
+    color: #111;
+}
+
+/* CREATE ACCOUNT */
+
+.login-create-account {
+    text-align: center;
+    margin-top: 25px;
+    color: #555;
+    font-size: 14px;
+}
+
+    .login-create-account a {
+        color: var(--login-green);
+        text-decoration: none;
+        font-weight: 800;
+        margin-left: 4px;
+    }
+
+        .login-create-account a:hover {
+            color: var(--login-maroon);
+        }
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .login-main {
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .login-card {
+        padding: 30px;
+    }
+
+    .login-rider-image {
+        width: 120%;
+    }
+
+    .login-slogan {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .login-page {
+        padding: 20px 12px;
+    }
+
+    .login-main {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .login-left {
+        min-height: 350px;
+    }
+
+    .login-rider-image {
+        height: 350px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .login-slogan {
+        top: 5px;
+        left: 5px;
+        font-size: 25px;
+    }
+
+    .login-left-caption {
+        bottom: 0;
+        font-size: 14px;
+    }
+
+    .login-card {
+        min-height: auto;
+        padding: 25px 20px;
+        border-radius: 25px;
+    }
+
+    .login-heading h1 {
+        font-size: 34px;
+    }
+
+    .login-brand-name {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 420px) {
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .login-topbar {
+        gap: 15px;
+    }
+
+    .login-socials {
+        gap: 10px;
+    }
+}
+
+/* FINAL LOGIN IMAGE POSITIONING */
+
+.login-left {
+    min-height: 760px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.login-rider-image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 760px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+}
+
+/* ==========================================
+   SCOOTYCARE - OWNER DASHBOARD
+   Cute, Modern Green + Maroon Theme
+========================================== */
+
+.owner-dashboard {
+    --owner-green: #285B43;
+    --owner-maroon: #762D48;
+    --owner-sage: #A8C9A5;
+    --owner-cream: #FFF7ED;
+    --owner-text: #74616A;
+    background: #FFF9F1;
+    min-height: 100vh;
+    padding: 45px 5%;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* WELCOME SECTION */
+
+.owner-welcome {
+    background: linear-gradient(120deg, #E5F0E5, #FFF0E9);
+    border-radius: 28px;
+    padding: 38px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, 0.07);
+}
+
+.owner-eyebrow {
+    color: var(--owner-maroon);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.owner-welcome h1 {
+    color: var(--owner-green);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.owner-welcome p {
+    color: var(--owner-text);
+    font-size: 16px;
+    margin: 0;
+}
+
+.owner-welcome-icon {
+    font-size: 85px;
+    padding: 10px 30px;
+    filter: drop-shadow(0 8px 8px rgba(40, 91, 67, 0.12));
+}
+
+/* DASHBOARD STAT CARDS */
+
+.owner-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.owner-stat-card {
+    padding: 25px;
+    border-radius: 22px;
+    border: 1px solid rgba(40, 91, 67, 0.07);
+    transition: 0.3s ease;
+}
+
+    .owner-stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(40, 91, 67, 0.10);
+    }
+
+.green-card {
+    background: #E5F0E5;
+}
+
+.rose-card {
+    background: #F5E6EC;
+}
+
+.cream-card {
+    background: #F8EFD9;
+}
+
+.lavender-card {
+    background: #ECEBF5;
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.owner-stat-card h3 {
+    font-size: 15px;
+    color: var(--owner-text);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.owner-stat-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--owner-green);
+    margin-bottom: 4px;
+}
+
+.owner-stat-card p {
+    color: var(--owner-text);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* SECTION HEADING */
+
+.owner-section-heading {
+    margin-bottom: 22px;
+}
+
+    .owner-section-heading h2 {
+        color: var(--owner-green);
+        font-family: 'Outfit', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .owner-section-heading p {
+        color: var(--owner-text);
+        margin: 0;
+    }
+
+/* ACTIVITY CARDS */
+
+.owner-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.owner-action-card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px 22px;
+    border: 1px solid #F0E7E3;
+    box-shadow: 0 7px 22px rgba(67, 37, 54, 0.045);
+    transition: 0.3s ease;
+}
+
+    .owner-action-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 14px 30px rgba(67, 37, 54, 0.10);
+    }
+
+.action-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.green-icon {
+    background: #E5F0E5;
+}
+
+.rose-icon {
+    background: #F5E6EC;
+}
+
+.cream-icon {
+    background: #F8EFD9;
+}
+
+.lavender-icon {
+    background: #ECEBF5;
+}
+
+.owner-action-card h3 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--owner-green);
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.owner-action-card p {
+    color: var(--owner-text);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 66px;
+}
+
+.action-arrow {
+    display: inline-block;
+    color: var(--owner-maroon);
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* BOTTOM REMINDER */
+
+.owner-bottom-card {
+    margin-top: 38px;
+    padding: 28px 35px;
+    background: linear-gradient(110deg, #285B43, #397451);
+    border-radius: 23px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(40, 91, 67, 0.15);
+}
+
+    .owner-bottom-card span {
+        color: #E8B9C4;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .owner-bottom-card h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+
+    .owner-bottom-card p {
+        color: #E4EDE5;
+        margin: 0;
+        font-size: 13px;
+    }
+
+.owner-bottom-emoji {
+    font-size: 55px;
+    padding: 0 15px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .owner-stats,
+    .owner-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .owner-dashboard {
+        padding: 25px 15px;
+    }
+
+    .owner-welcome {
+        padding: 28px 22px;
+    }
+
+    .owner-welcome-icon {
+        font-size: 50px;
+        padding: 0;
+    }
+
+    .owner-stats,
+    .owner-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-bottom-card {
+        padding: 25px;
+    }
+
+    .owner-bottom-emoji {
+        font-size: 35px;
+    }
+}
+
+/* ===================================
+   SCOOTYCARE REGISTER SCOOTY PAGE
+=================================== */
+
+.scooty-register-section {
+    min-height: 100vh;
+    padding: 50px 20px;
+    background: #FFF7ED;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.scooty-register-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.scooty-register-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.register-tag {
+    display: inline-block;
+    background: #E5F0E5;
+    color: #285B43;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.scooty-register-heading h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #285B43;
+    font-size: 42px;
+    font-weight: 800;
+    margin: 18px 0 8px;
+}
+
+.scooty-register-heading p {
+    color: #74616A;
+    font-size: 16px;
+}
+
+.scooty-form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(40, 91, 67, 0.09);
+    border: 1px solid #F0E8E0;
+}
+
+.form-intro {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #F0E8E0;
+}
+
+.form-scooty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #E5F0E5;
+    font-size: 32px;
+}
+
+.form-intro h3 {
+    color: #285B43;
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.form-intro p {
+    color: #74616A;
+    margin: 0;
+    font-size: 14px;
+}
+
+.scooty-form-card label {
+    display: block;
+    color: #432536;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.scooty-form-card .form-control,
+.scooty-form-card .form-select {
+    min-height: 52px;
+    border: 1px solid #E8DDDF;
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: #514D52;
+    background-color: #FFFEFD;
+}
+
+    .scooty-form-card .form-control:focus,
+    .scooty-form-card .form-select:focus {
+        border-color: #285B43;
+        box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.10);
+    }
+
+.register-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #F0E8E0;
+}
+
+.btn-cancel-scooty,
+.btn-save-scooty {
+    padding: 13px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn-cancel-scooty {
+    color: #762D48;
+    background: #F5E6EC;
+}
+
+    .btn-cancel-scooty:hover {
+        background: #E8B9C4;
+        color: #432536;
+    }
+
+.btn-save-scooty {
+    border: none;
+    color: white;
+    background: #762D48;
+}
+
+    .btn-save-scooty:hover {
+        color: white;
+        background: #285B43;
+        transform: translateY(-2px);
+    }
+
+.register-footer-note {
+    text-align: center;
+    margin-top: 25px;
+    color: #285B43;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .scooty-register-section {
+        padding: 30px 14px;
+    }
+
+    .scooty-register-heading h1 {
+        font-size: 32px;
+    }
+
+    .scooty-form-card {
+        padding: 25px 18px;
+    }
+
+    .register-form-buttons {
+        flex-direction: column-reverse;
+    }
+
+        .register-form-buttons a,
+        .register-form-buttons button {
+            text-align: center;
+            width: 100%;
+        }
+}
+.register-clickable {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .register-clickable:hover {
+        color: inherit;
+        text-decoration: none;
+        transform: translateY(-6px);
+    }
+
+/* MY SCOOTIES PAGE */
+
+.my-scooties-section {
+    padding: 55px 6%;
+    min-height: 75vh;
+    background: #fffaf5;
+}
+
+.my-scooties-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+    .my-scooties-heading h1 {
+        color: #285B43;
+        font-size: 38px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .my-scooties-heading p,
+    .my-scooties-topbar p {
+        color: #777;
+    }
+
+.my-scooties-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+    .my-scooties-topbar h3 {
+        color: #762D48;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+.my-scooties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+}
+
+.my-scooty-card {
+    background: white;
+    border: 1px solid #eadedc;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, 0.08);
+    transition: 0.3s ease;
+}
+
+    .my-scooty-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 13px 30px rgba(40, 91, 67, 0.14);
+    }
+
+.my-scooty-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.my-scooty-icon {
+    font-size: 43px;
+}
+
+.sale-status,
+.not-sale-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sale-status {
+    background: #e4f3e5;
+    color: #285B43;
+}
+
+.not-sale-status {
+    background: #f7e8ed;
+    color: #762D48;
+}
+
+.my-scooty-info h2 {
+    color: #285B43;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.scooty-registration {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.my-scooty-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+    .my-scooty-details div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .my-scooty-details span {
+        color: #888;
+        font-size: 12px;
+    }
+
+    .my-scooty-details strong {
+        color: #762D48;
+        font-size: 14px;
+    }
+
+.no-scooties {
+    text-align: center;
+    background: white;
+    padding: 55px 20px;
+    border-radius: 22px;
+}
+
+    .no-scooties div {
+        font-size: 55px;
+    }
+
+    .no-scooties h3 {
+        color: #285B43;
+        margin: 15px;
+    }
+
+.my-scooties-back {
+    margin-top: 35px;
+}
+
+    .my-scooties-back a {
+        color: #762D48;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+@media (max-width: 576px) {
+    .my-scooties-section {
+        padding: 35px 5%;
+    }
+
+    .my-scooties-heading h1 {
+        font-size: 30px;
+    }
+}
+.my-scooties-stat {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+    .my-scooties-stat:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+/* EDIT AND DELETE SCOOTY BUTTONS */
+
+.my-scooty-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn-edit-scooty,
+.btn-delete-scooty {
+    flex: 1;
+    text-align: center;
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-edit-scooty {
+    background: #e4f3e5;
+    color: #285B43;
+}
+
+.btn-delete-scooty {
+    background: #f7e8ed;
+    color: #762D48;
+}
+
+.my-scooty-buttons form {
+    flex: 1;
+    display: flex;
+}
+
+    .my-scooty-buttons form button {
+        width: 100%;
+    }
+
+.btn-delete-scooty:hover {
+    background: #762D48;
+    color: white;
+}
+
+.btn-edit-scooty:hover {
+    background: #285B43;
+    color: white;
+}
+
+/* SERVICE MANAGEMENT */
+
+.service-card-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+    .service-card-links a {
+        display: block;
+        text-align: center;
+        padding: 11px;
+        border-radius: 12px;
+        background: #285B43;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.25s;
+    }
+
+        .service-card-links a:last-child {
+            background: #f7e8ed;
+            color: #762D48;
+        }
+
+        .service-card-links a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+.service-history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+.service-history-card {
+    background: white;
+    border: 1px solid #eadedc;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, 0.08);
+}
+
+.service-history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.service-history-icon {
+    font-size: 38px;
+}
+
+.service-type-badge {
+    background: #e4f3e5;
+    color: #285B43;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.service-history-card h3 {
+    color: #285B43;
+    font-weight: 750;
+}
+
+.service-date {
+    color: #888;
+    font-size: 14px;
+}
+
+.service-history-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 18px 0;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+    .service-history-details div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .service-history-details span {
+        color: #888;
+        font-size: 12px;
+    }
+
+    .service-history-details strong {
+        color: #762D48;
+        font-size: 15px;
+    }
+
+.service-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.service-history-card .my-scooty-buttons form {
+    margin: 0;
+}
+
+@media (max-width: 576px) {
+    .service-history-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MILEAGE TRACKING */
+
+.mileage-page {
+    padding: 35px 0;
+}
+
+.mileage-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+    .mileage-heading h1 {
+        color: #285B43;
+        font-weight: 800;
+        margin-top: 12px;
+    }
+
+    .mileage-heading p {
+        color: #888;
+    }
+
+.mileage-form-card {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 38px;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(40, 91, 67, .10);
+}
+
+    .mileage-form-card h1 {
+        color: #285B43;
+        font-weight: 800;
+        margin-top: 15px;
+    }
+
+    .mileage-form-card p {
+        color: #888;
+        margin-bottom: 25px;
+    }
+
+    .mileage-form-card label {
+        color: #285B43;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .mileage-form-card .form-control {
+        border: 1px solid #dce8dc;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+        .mileage-form-card .form-control:focus {
+            border-color: #285B43;
+            box-shadow: 0 0 0 3px rgba(40, 91, 67, .10);
+        }
+
+    .mileage-form-card .btn-save-scooty {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+    }
+
+.mileage-back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #762D48;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.mileage-current-card {
+    background: linear-gradient(135deg, #285B43, #477C5C);
+    color: white;
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 25px rgba(40, 91, 67, .15);
+}
+
+    .mileage-current-card span {
+        font-size: 13px;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+
+    .mileage-current-card h2 {
+        font-size: 35px;
+        font-weight: 800;
+        margin: 12px 0 0;
+    }
+
+.mileage-history-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .mileage-history-top h2 {
+        color: #285B43;
+        font-weight: 800;
+    }
+
+.mileage-history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.mileage-record-card {
+    background: white;
+    border: 1px solid #eadedc;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, .07);
+}
+
+.mileage-record-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.mileage-record-date {
+    color: #888;
+    font-size: 14px;
+}
+
+.mileage-record-card h2 {
+    color: #762D48;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.mileage-record-card p {
+    color: #777;
+    overflow-wrap: anywhere;
+    min-height: 35px;
+}
+
+.mileage-record-card .my-scooty-buttons form {
+    margin: 0;
+}
+
+.mileage-card-links {
+    margin-top: 10px;
+}
+
+@media (max-width: 576px) {
+    .mileage-form-card {
+        padding: 23px;
+    }
+
+    .mileage-history-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mileage-current-card h2 {
+        font-size: 28px;
+    }
+}
+.mileage-clickable {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+}
+
+    .mileage-clickable:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+/* DOCUMENT MANAGEMENT */
+
+.document-page {
+    padding: 35px 0;
+}
+
+.document-form-card {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 38px;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(40, 91, 67, .10);
+}
+
+    .document-form-card h1,
+    .document-heading h1 {
+        color: #285B43;
+        font-weight: 800;
+        margin-top: 15px;
+    }
+
+    .document-form-card p,
+    .document-heading p {
+        color: #888;
+        margin-bottom: 25px;
+    }
+
+    .document-form-card label {
+        color: #285B43;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .document-form-card .form-control {
+        border: 1px solid #dce8dc;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+        .document-form-card .form-control:focus {
+            border-color: #285B43;
+            box-shadow: 0 0 0 3px rgba(40, 91, 67, .10);
+        }
+
+    .document-form-card .btn-save-scooty {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+    }
+
+.document-help {
+    display: block;
+    color: #888;
+    margin-top: 8px;
+}
+
+.document-scooty-label {
+    background: #edf5ed;
+    color: #285B43;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.document-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.document-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .document-top-bar h2 {
+        color: #285B43;
+        font-weight: 800;
+    }
+
+    .document-top-bar p {
+        color: #888;
+        margin-bottom: 0;
+    }
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.document-card {
+    background: #fff;
+    border: 1px solid #eadedc;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, .07);
+}
+
+.document-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.document-type {
+    display: inline-block;
+    background: #edf5ed;
+    color: #285B43;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.document-card h3 {
+    color: #285B43;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 15px 0 10px;
+}
+
+.document-card p {
+    color: #777;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.document-filename {
+    color: #762D48 !important;
+    font-weight: 600;
+}
+
+.document-expiry {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+    .document-expiry.valid {
+        background: #e8f5e9;
+        color: #285B43;
+    }
+
+    .document-expiry.expired {
+        background: #fbe9ed;
+        color: #762D48;
+    }
+
+    .document-expiry.no-expiry {
+        background: #fff7ed;
+        color: #95652c;
+    }
+
+.document-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+    .document-buttons form {
+        margin: 0;
+    }
+
+    .document-buttons a,
+    .document-buttons button {
+        text-decoration: none;
+    }
+
+.document-empty {
+    margin-top: 25px;
+}
+
+.documents-dashboard-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+}
+
+    .documents-dashboard-link:hover {
+        color: inherit;
+        text-decoration: none;
+    }
+
+@media (max-width: 576px) {
+    .document-form-card {
+        padding: 23px;
+    }
+
+    .document-top-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .document-top-bar .btn-save-scooty {
+            width: 100%;
+            text-align: center;
+        }
+}
+/* CLICKABLE DOCUMENTS DASHBOARD CARD */
+
+.documents-dashboard-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+}
+
+    .documents-dashboard-link:hover {
+        color: inherit;
+        text-decoration: none;
+    }
+.documents-dashboard-link,
+.documents-action-clickable {
+    display: block;
+    text-decoration: none !important;
+    color: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+    .documents-dashboard-link:hover,
+    .documents-action-clickable:hover {
+        color: inherit;
+        text-decoration: none !important;
+    }
+
+/* =========================================
+   SCOOTYCARE - SOFT CARTOON AESTHETIC
+   Elegant • Cute • Minimal • Warm
+========================================= */
+
+:root {
+    --sc-green: #285B43;
+    --sc-sage: #A8C9A5;
+    --sc-maroon: #762D48;
+    --sc-pink: #E8B9C4;
+    --sc-cream: #FFF7ED;
+    --sc-beige: #E9DCCB;
+    --sc-text: #51464A;
+    --sc-muted: #887B7D;
+    --sc-white: #FFFFFF;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--sc-cream);
+    color: var(--sc-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+.scooty-navbar {
+    background: rgba(255, 252, 247, .97) !important;
+    box-shadow: 0 4px 20px rgba(40, 91, 67, .07);
+    border-bottom: 1px solid #F0E6DC;
+}
+
+.scooty-brand {
+    color: var(--sc-green) !important;
+}
+
+.brand-icon {
+    background: var(--sc-sage) !important;
+    color: var(--sc-green) !important;
+    border-radius: 16px;
+}
+
+.brand-highlight {
+    color: var(--sc-maroon) !important;
+}
+
+.scooty-navbar .nav-link,
+.login-link {
+    color: var(--sc-green) !important;
+    font-weight: 700;
+}
+
+    .scooty-navbar .nav-link:hover,
+    .login-link:hover {
+        color: var(--sc-maroon) !important;
+    }
+
+/* BUTTONS */
+
+.btn-scooty,
+.btn-hero-primary {
+    background: var(--sc-green) !important;
+    color: white !important;
+    border: 1px solid var(--sc-green) !important;
+    border-radius: 14px !important;
+    transition: .25s ease;
+}
+
+    .btn-scooty:hover,
+    .btn-hero-primary:hover {
+        background: var(--sc-maroon) !important;
+        border-color: var(--sc-maroon) !important;
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+.btn-hero-secondary {
+    border-radius: 14px !important;
+    border-color: var(--sc-sage) !important;
+    color: var(--sc-green) !important;
+}
+
+/* HOMEPAGE */
+
+.hero-section {
+    background: var(--sc-cream) !important;
+}
+
+.hero-content h1,
+.hero-content h1 span {
+    color: var(--sc-green) !important;
+}
+
+.hero-badge,
+.section-eyebrow {
+    background: #EAF1E7 !important;
+    color: var(--sc-green) !important;
+    border: 1px solid #D6E5D2;
+}
+
+.hero-image-glow {
+    background: #E5EBDD !important;
+}
+
+.feature-card,
+.step-card {
+    border-radius: 23px;
+    border-color: #EFE4DC;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, .06);
+}
+
+/* OWNER DASHBOARD */
+
+.owner-dashboard {
+    background: var(--sc-cream) !important;
+    color: var(--sc-text);
+}
+
+.owner-welcome {
+    background: linear-gradient(120deg, #E5EFE3, #F8E8E9) !important;
+    border: 1px solid #E8DDD5;
+    border-radius: 28px;
+    box-shadow: 0 8px 25px rgba(40, 91, 67, .06);
+}
+
+    .owner-welcome h1,
+    .owner-section-heading h2 {
+        color: var(--sc-green) !important;
+    }
+
+.owner-eyebrow,
+.action-arrow {
+    color: var(--sc-maroon) !important;
+}
+
+.owner-stat-card,
+.owner-action-card {
+    background: var(--sc-white);
+    border: 1px solid #EEE3DB !important;
+    border-radius: 23px !important;
+    box-shadow: 0 7px 22px rgba(40, 91, 67, .055);
+}
+
+    .owner-stat-card:hover,
+    .owner-action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 13px 28px rgba(40, 91, 67, .10);
+    }
+
+.green-card {
+    background: #E8F0E5 !important;
+}
+
+.rose-card {
+    background: #F5E7E9 !important;
+}
+
+.cream-card {
+    background: #F5EBDD !important;
+}
+
+.lavender-card {
+    background: #EEECE8 !important;
+}
+
+.owner-stat-card h2,
+.owner-action-card h3 {
+    color: var(--sc-green) !important;
+}
+
+.owner-bottom-card {
+    background: var(--sc-green) !important;
+    border-radius: 25px !important;
+}
+
+/* FORMS AND INPUTS */
+
+.form-control,
+.form-select {
+    border: 1px solid #E4DAD1 !important;
+    border-radius: 13px !important;
+    padding: 12px 14px;
+    background-color: #FFFEFC;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--sc-sage) !important;
+        box-shadow: 0 0 0 3px rgba(168, 201, 165, .20) !important;
+    }
+
+/* GENERAL CARDS */
+
+.scooty-form-card,
+.document-form-card,
+.document-card {
+    border-radius: 24px !important;
+    border-color: #EEE3DB !important;
+    box-shadow: 0 10px 30px rgba(40, 91, 67, .07);
+}
+
+.scooty-register-section,
+.document-page {
+    background: var(--sc-cream);
+}
+
+.scooty-register-heading h1,
+.document-heading h1,
+.document-top-bar h2 {
+    color: var(--sc-green) !important;
+}
+
+/* FOOTER */
+
+.scooty-footer {
+    background: #285B43 !important;
+}
+
+    .scooty-footer a:hover {
+        color: var(--sc-pink) !important;
+    }
+
+/* SOFT INTERACTIONS */
+
+a,
+button,
+.owner-stat-card,
+.owner-action-card {
+    transition: .25s ease;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .owner-dashboard {
+        padding: 25px 15px;
+    }
+
+    .owner-welcome {
+        border-radius: 22px;
+    }
+
+    .scooty-form-card,
+    .document-form-card {
+        padding: 23px;
+    }
+}
+
+

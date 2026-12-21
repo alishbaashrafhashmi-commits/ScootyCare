@@ -1,0 +1,194 @@
+﻿@model IEnumerable<Scotty_Care.Models.Scooty>
+
+@{
+    ViewData["Title"] = "My Scooties";
+}
+
+<section class="my-scooties-section">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4"
+             role="alert">
+            💚 @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <div class="my-scooties-heading">
+        <span class="register-tag">💚 YOUR RIDES, YOUR MEMORIES</span>
+        <h1>My Scooties</h1>
+        <p>All your registered scooties in one lovely place.</p>
+    </div>
+
+    <div class="my-scooties-topbar">
+        <div>
+            <h3>My Registered Rides</h3>
+            <p>You have @Model.Count() registered scooties.</p>
+        </div>
+
+        <a asp-controller="Owner"
+           asp-action="RegisterScooty"
+           class="btn-save-scooty">
+            + Register New Scooty
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="my-scooties-grid">
+
+            @foreach (var scooty in Model)
+            {
+                <div class="my-scooty-card">
+
+                    <div class="my-scooty-card-top">
+                        <span class="my-scooty-icon">🛵</span>
+
+                        @if (scooty.SaleStatus == "For Sale")
+                        {
+                            <span class="sale-status">For Sale</span>
+                        }
+                        else
+                        {
+                            <span class="not-sale-status">Not For Sale</span>
+                        }
+                    </div>
+
+                    <div class="my-scooty-info">
+                        <h2>@scooty.Company @scooty.Model</h2>
+
+                        <p class="scooty-registration">
+                            Registration: @scooty.RegistrationNumber
+                        </p>
+
+                        <div class="my-scooty-details">
+
+                            <div>
+                                <span>📅 Year</span>
+                                <strong>@scooty.Year</strong>
+                            </div>
+
+                            <div>
+                                <span>🎨 Color</span>
+                                <strong>@(scooty.Color ?? "Not specified")</strong>
+                            </div>
+
+                            <div>
+                                <span>📊 Mileage</span>
+                                <strong>@scooty.CurrentMileage.ToString("N0")</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Edit and Delete Buttons -->
+                    <div class="my-scooty-buttons">
+
+                        <a asp-controller="Owner"
+                           asp-action="EditScooty"
+                           asp-route-id="@scooty.Id"
+                           class="btn-edit-scooty">
+                            ✏️ Edit
+                        </a>
+
+                        <form asp-controller="Owner"
+                              asp-action="DeleteScooty"
+                              asp-route-id="@scooty.Id"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to delete this scooty?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn-delete-scooty">
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Service Links -->
+                    <div class="service-card-links">
+
+                        <a asp-controller="Service"
+                           asp-action="AddService"
+                           asp-route-scootyId="@scooty.Id">
+                            + Add Service
+                        </a>
+
+                        <a asp-controller="Service"
+                           asp-action="ServiceHistory"
+                           asp-route-scootyId="@scooty.Id">
+                            View Service History →
+                        </a>
+
+                    </div>
+
+                    <!-- Mileage Links -->
+                    <div class="service-card-links mileage-card-links">
+
+                        <a asp-controller="Mileage"
+                           asp-action="AddMileage"
+                           asp-route-scootyId="@scooty.Id">
+                            + Add Mileage
+                        </a>
+
+                        <a asp-controller="Mileage"
+                           asp-action="MileageHistory"
+                           asp-route-scootyId="@scooty.Id">
+                            View Mileage History →
+                        </a>
+
+                    </div>
+
+                    <!-- Documents Links -->
+                    <div class="service-card-links document-card-links">
+
+                        <a asp-controller="Documents"
+                           asp-action="AddDocument"
+                           asp-route-scootyId="@scooty.Id">
+                            + Upload Document
+                        </a>
+
+                        <a asp-controller="Documents"
+                           asp-action="MyDocuments"
+                           asp-route-scootyId="@scooty.Id">
+                            View Documents →
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="no-scooties">
+            <div>🛵</div>
+            <h3>No Scooties Registered Yet</h3>
+            <p>Start by adding your first scooty to ScootyCare.</p>
+
+            <a asp-controller="Owner"
+               asp-action="RegisterScooty"
+               class="btn-save-scooty">
+                Register My Scooty
+            </a>
+        </div>
+    }
+
+    <div class="my-scooties-back">
+        <a asp-controller="Owner" asp-action="Index">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>

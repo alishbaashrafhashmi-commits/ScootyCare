@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Scotty_Care.Models.PurchaseRequest>
+
+@{
+    ViewData["Title"] = "My Purchase Requests";
+}
+
+<style>
+    .requests-wrap {
+        background: #FFF7ED;
+        padding: 35px 20px;
+        border-radius: 20px;
+    }
+
+    .requests-title {
+        color: #285B43;
+        font-weight: 800;
+    }
+
+    .request-card {
+        background: white;
+        border-radius: 17px;
+        padding: 22px;
+        border: 1px solid #f0e4dc;
+        margin-bottom: 18px;
+        box-shadow: 0 6px 18px rgba(40,91,67,.06);
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        background: #fff0d5;
+        color: #805600;
+    }
+
+    .status-approved {
+        background: #e1f3e5;
+        color: #285B43;
+    }
+
+    .status-rejected {
+        background: #f8e2e7;
+        color: #762D48;
+    }
+</style>
+
+<div class="requests-wrap">
+    <h1 class="requests-title mb-2">📋 My Purchase Requests</h1>
+    <p class="text-muted mb-4">Track the responses to your scooty requests.</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model.Any())
+    {
+        @foreach (var request in Model)
+        {
+            <div class="request-card">
+                <div class="d-flex justify-content-between flex-wrap gap-2">
+                    <h5 class="requests-title">
+                        @(request.Scooty?.Company ?? "Scooty")
+                        @(request.Scooty?.Model ?? "")
+                    </h5>
+
+                    @{
+                        var statusClass = request.Status == "Approved"
+                            ? "status-approved"
+                            : request.Status == "Rejected"
+                                ? "status-rejected"
+                                : "";
+                    }
+
+                    <span class="status @statusClass">@request.Status</span>
+                </div>
+
+                <p class="mb-1">
+                    <strong>Registration:</strong>
+                    @(request.Scooty?.RegistrationNumber ?? "Unavailable")
+                </p>
+
+                <p class="mb-1">
+                    <strong>Request Date:</strong>
+                    @request.RequestDate.ToString("dd MMM yyyy")
+                </p>
+
+                <p class="mb-0">
+                    <strong>Your Message:</strong>
+                    @(string.IsNullOrWhiteSpace(request.Message)
+                        ? "No message added."
+                        : request.Message)
+                </p>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h4 class="requests-title">No requests yet 💚</h4>
+            <p class="text-muted">Browse available scooties and send your first request.</p>
+            <a asp-action="Browse" class="btn btn-success">Browse Scooties</a>
+        </div>
+    }
+
+    <a asp-action="Index" class="btn btn-outline-secondary mt-2">
+        Back to Dashboard
+    </a>
+</div>
+

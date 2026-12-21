@@ -1,0 +1,93 @@
+﻿@model Scotty_Care.Models.ViewModels.DocumentViewModel
+
+@{
+    ViewData["Title"] = "Upload Document";
+}
+
+<section class="document-page">
+    <div class="document-form-card">
+
+        <span class="register-tag">📁 KEEP YOUR SCOOTY SAFE</span>
+
+        <h1>Upload Document</h1>
+        <p>Save your important scooty documents in one secure place.</p>
+
+        @if (ViewBag.ScootyName != null)
+        {
+            <div class="document-scooty-label">
+                🛵 @ViewBag.ScootyName
+            </div>
+        }
+
+        <form asp-controller="Documents"
+              asp-action="AddDocument"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="ScootyId" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="DocumentName">Document Name</label>
+                <input asp-for="DocumentName"
+                       class="form-control"
+                       placeholder="e.g. Scooty Registration Book" />
+                <span asp-validation-for="DocumentName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DocumentType">Document Type</label>
+                <select asp-for="DocumentType" class="form-control">
+                    <option value="">Select Document Type</option>
+                    <option value="Registration Book">Registration Book</option>
+                    <option value="Insurance">Insurance</option>
+                    <option value="Driving Licence">Driving Licence</option>
+                    <option value="Purchase Receipt">Purchase Receipt</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span asp-validation-for="DocumentType"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ExpiryDate">
+                    Expiry Date (Optional)
+                </label>
+                <input asp-for="ExpiryDate"
+                       type="date"
+                       class="form-control" />
+                <span asp-validation-for="ExpiryDate"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="DocumentFile">Choose Document</label>
+                <input asp-for="DocumentFile"
+                       type="file"
+                       class="form-control"
+                       accept=".pdf,.jpg,.jpeg,.png" />
+                <span asp-validation-for="DocumentFile"
+                      class="text-danger"></span>
+                <small class="document-help">
+                    Allowed: PDF, JPG, JPEG, PNG. Maximum size: 5 MB.
+                </small>
+            </div>
+
+            <button type="submit" class="btn-save-scooty">
+                Upload Document →
+            </button>
+
+            <a asp-controller="Owner"
+               asp-action="MyScooties"
+               class="mileage-back-link">
+                ← Back to My Scooties
+            </a>
+
+        </form>
+    </div>
+</section>

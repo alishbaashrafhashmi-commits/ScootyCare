@@ -1,0 +1,183 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - ScootyCare</title>
+
+    <meta name="description" content="ScootyCare - Your trusted partner for smart scooty management." />
+
+    <script type="importmap"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" cross origin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Scotty_Care.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg scooty-navbar">
+            <div class="container">
+
+                <a class="navbar-brand scooty-brand"
+                   asp-controller="Home" asp-action="Index">
+
+                    <span class="brand-icon">S</span>
+
+                    <span>
+                        Scooty<span class="brand-highlight">Care</span>
+                        <small class="brand-tagline">SMART SCOOTY MANAGEMENT</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler custom-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#features">
+                                Features
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#about">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <div class="navbar-actions">
+
+                        <a class="login-link"
+                           asp-controller="Account" asp-action="Login">
+                            Log In
+                        </a>
+
+                        <a class="btn btn-scooty"
+                           asp-controller="Account" asp-action="Register">
+                            Get Started <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="scooty-footer">
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-5 col-md-6">
+
+                    <a class="footer-brand" asp-controller="Home" asp-action="Index">
+                        <span class="brand-icon">S</span>
+                        Scooty<span class="brand-highlight">Care</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Your scooty, your journey, our care.
+                        Manage your scooty records, documents and services
+                        all in one place.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#about">About Us</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Our Platform</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="/#features">Scooty Management</a></li>
+                        <li><a href="/#features">Service Records</a></li>
+                        <li><a href="/#features">Documents</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Get In Touch</h5>
+
+                    <p class="footer-description">
+                        Everything your scooty needs, in one place.
+                    </p>
+
+                    <a class="footer-contact" href="/#contact">
+                        Contact Us →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© @DateTime.Now.Year ScootyCare. All rights reserved.</p>
+                <p>Designed with care for every journey ✨</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

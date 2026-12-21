@@ -1,0 +1,79 @@
+﻿@model Scotty_Care.Models.Scooty
+
+@{
+    ViewData["Title"] = "Scooty Details";
+}
+
+<style>
+    .details-wrap {
+        background: #FFF7ED;
+        padding: 40px 20px;
+        border-radius: 20px;
+    }
+
+    .details-card {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        border-radius: 22px;
+        padding: 35px;
+        box-shadow: 0 8px 25px rgba(40,91,67,.09);
+    }
+
+    .details-title {
+        color: #285B43;
+        font-weight: 800;
+    }
+
+    .details-btn {
+        background: #762D48;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 22px;
+    }
+
+        .details-btn:hover {
+            background: #285B43;
+        }
+</style>
+
+<div class="details-wrap">
+    <div class="details-card">
+        <h2 class="details-title mb-3">🛵 Scooty Details</h2>
+        <h4 class="mb-4">@Model.Company @Model.Model</h4>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6"><strong>Registration:</strong> @Model.RegistrationNumber</div>
+            <div class="col-sm-6"><strong>Year:</strong> @Model.Year</div>
+            <div class="col-sm-6"><strong>Color:</strong> @(Model.Color ?? "Not specified")</div>
+            <div class="col-sm-6"><strong>Current Mileage:</strong> @Model.CurrentMileage</div>
+            <div class="col-sm-6"><strong>Availability:</strong> @Model.SaleStatus</div>
+            <div class="col-sm-6"><strong>Owner:</strong> @(Model.Owner?.Email ?? "Not available")</div>
+        </div>
+
+        <hr />
+
+        <h5 class="details-title mb-3">Send Purchase Request</h5>
+
+        <form asp-action="SendRequest" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Message to Owner (optional)</label>
+                <textarea name="message" class="form-control" rows="4"
+                          maxlength="500"
+                          placeholder="I am interested in purchasing this scooty..."></textarea>
+            </div>
+
+            <button type="submit" class="details-btn">
+                Send Purchase Request 💚
+            </button>
+
+            <a asp-action="Browse" class="btn btn-outline-secondary ms-2">
+                Back to Scooties
+            </a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+﻿
+@model IEnumerable<Scotty_Care.Models.ServiceRecord>
+
+@{
+    ViewData["Title"] = "Service History";
+    var scooty = (Scotty_Care.Models.Scooty)ViewBag.Scooty;
+}
+
+<section class="my-scooties-section">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            💚 @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="my-scooties-heading">
+        <span class="register-tag">🛠️ YOUR SCOOTYCARE RECORDS</span>
+        <h1>Service History</h1>
+        <p>@scooty.Company @scooty.Model — @scooty.RegistrationNumber</p>
+    </div>
+
+    <div class="my-scooties-topbar">
+        <div>
+            <h3>Maintenance Records</h3>
+            <p>@Model.Count() service records available.</p>
+        </div>
+
+        <a asp-controller="Service" asp-action="AddService"
+           asp-route-scootyId="@scooty.Id" class="btn-save-scooty">
+            + Add New Service
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="service-history-grid">
+            @foreach (var record in Model)
+            {
+                <div class="service-history-card">
+                    <div class="service-history-top">
+                        <span class="service-history-icon">🔧</span>
+                        <span class="service-type-badge">@record.ServiceType</span>
+                    </div>
+
+                    <h3>@record.ServiceType</h3>
+                    <p class="service-date">📅 @record.ServiceDate.ToString("dd MMM yyyy")</p>
+
+                    <div class="service-history-details">
+                        <div>
+                            <span>💰 Cost</span>
+                            <strong>PKR @record.Cost.ToString("N2")</strong>
+                        </div>
+                        <div>
+                            <span>📊 Mileage</span>
+                            <strong>@record.Mileage.ToString("N0")</strong>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(record.Description))
+                    {
+                        <p class="service-description">@record.Description</p>
+                    }
+
+                    <div class="my-scooty-buttons">
+                        <a asp-action="EditService" asp-route-id="@record.Id"
+                           class="btn-edit-scooty">✏️ Edit</a>
+
+                        <form asp-action="DeleteService" asp-route-id="@record.Id"
+                              method="post"
+                              onsubmit="return confirm('Delete this service record?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-delete-scooty">
+                                🗑 Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="no-scooties">
+            <div>🛠️</div>
+            <h3>No Service Records Yet</h3>
+            <p>Add your first service record to keep track of maintenance.</p>
+            <a asp-controller="Service" asp-action="AddService"
+               asp-route-scootyId="@scooty.Id" class="btn-save-scooty">
+                Add First Service
+            </a>
+        </div>
+    }
+
+    <div class="my-scooties-back">
+        <a asp-controller="Owner" asp-action="MyScooties">← Back to My Scooties</a>
+    </div>
+</section>

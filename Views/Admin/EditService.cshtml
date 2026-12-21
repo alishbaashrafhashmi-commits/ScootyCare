@@ -1,0 +1,39 @@
+﻿@model Scotty_Care.Models.ViewModels.AdminServiceEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Service";
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm mx-auto" style="max-width:650px;">
+        <div class="card-body p-4">
+            <h2 style="color:#285B43;font-weight:800;">Edit Service Record</h2>
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <form asp-action="EditService" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
+                <label asp-for="ServiceDate" class="form-label"></label>
+                <input asp-for="ServiceDate" type="date" class="form-control mb-3" />
+
+                <label asp-for="ServiceType" class="form-label"></label>
+                <input asp-for="ServiceType" class="form-control mb-3" />
+
+                <label asp-for="Cost" class="form-label"></label>
+                <input asp-for="Cost" class="form-control mb-3" />
+
+                <label asp-for="Mileage" class="form-label"></label>
+                <input asp-for="Mileage" class="form-control mb-3" />
+
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control mb-4" rows="4"></textarea>
+
+                <button class="btn text-white" style="background:#285B43;">Save Changes</button>
+                <a asp-action="Services" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+

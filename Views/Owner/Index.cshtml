@@ -1,0 +1,158 @@
+﻿@model Scotty_Care.Models.ViewModels.OwnerDashboardViewModel
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+}
+
+<section class="owner-dashboard">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4"
+             role="alert"
+             style="border-radius:15px;padding:18px;background:#e8f5e9;color:#285B43;border:1px solid #a8c9a5;">
+
+            <strong>✓ Success!</strong>
+            <br />
+            @TempData["SuccessMessage"]
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert" aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <div class="owner-welcome">
+        <div>
+            <span class="owner-eyebrow">YOUR SCOOTY, YOUR JOURNEY ✨</span>
+            <h1>Welcome to your Dashboard!</h1>
+            <p>Everything your scooty needs, all in one happy place.</p>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="btn mt-3"
+                   style="background:#762D48;color:white;border-radius:12px;padding:12px 22px;font-weight:700;">
+                    ⚙️ Switch to Admin Dashboard →
+                </a>
+            }
+        </div>
+
+        <div class="owner-welcome-icon">🛵</div>
+    </div>
+
+    <div class="owner-stats">
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-stat-card green-card my-scooties-stat">
+            <div class="stat-icon">🛵</div>
+            <h3>My Scooties</h3>
+            <h2>@Model.ScootyCount.ToString("00")</h2>
+            <p>Registered scooties</p>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-stat-card rose-card">
+            <div class="stat-icon">🔧</div>
+            <h3>Services</h3>
+            <h2>@Model.ServiceCount.ToString("00")</h2>
+            <p>View service records →</p>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-stat-card cream-card documents-dashboard-link">
+            <div class="stat-icon">📄</div>
+            <h3>Documents</h3>
+            <h2>@Model.DocumentCount.ToString("00")</h2>
+            <p>Saved documents →</p>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-stat-card lavender-card mileage-stat-link">
+            <div class="stat-icon">📊</div>
+            <h3>Mileage</h3>
+
+            @if (Model.ScootyCount > 0)
+            {
+                <h2>@Model.CurrentMileage.ToString("N0")</h2>
+            }
+            else
+            {
+                <h2>--</h2>
+            }
+
+            <p>Current mileage →</p>
+        </a>
+
+        <a asp-controller="Owner" asp-action="PurchaseRequests"
+           class="owner-stat-card green-card">
+            <div class="stat-icon">📩</div>
+            <h3>Purchase Requests</h3>
+            <h2>@(((int?)ViewBag.PendingPurchaseRequests ?? 0).ToString("00"))</h2>
+            <p>Pending buyer requests →</p>
+        </a>
+
+    </div>
+
+    <div class="owner-section-heading">
+        <div>
+            <h2>Your Scooty Activities</h2>
+            <p>Manage everything with just a few clicks.</p>
+        </div>
+    </div>
+
+    <div class="owner-actions">
+
+        <a asp-controller="Owner" asp-action="RegisterScooty"
+           class="owner-action-card register-clickable">
+            <div class="action-icon green-icon">🛵</div>
+            <h3>Register Scooty</h3>
+            <p>Add your scooty details and keep them safely recorded.</p>
+            <span class="action-arrow">Get Started →</span>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-action-card">
+            <div class="action-icon rose-icon">🧰</div>
+            <h3>Service History</h3>
+            <p>Keep track of maintenance and service activities.</p>
+            <span class="action-arrow">Explore →</span>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-action-card documents-action-clickable">
+            <div class="action-icon cream-icon">📁</div>
+            <h3>My Documents</h3>
+            <p>Keep your important scooty documents organized.</p>
+            <span class="action-arrow">View Documents →</span>
+        </a>
+
+        <a asp-controller="Owner" asp-action="MyScooties"
+           class="owner-action-card mileage-clickable">
+            <div class="action-icon lavender-icon">📈</div>
+            <h3>Mileage Tracking</h3>
+            <p>Monitor your scooty's mileage and usage.</p>
+            <span class="action-arrow">Track Mileage →</span>
+        </a>
+
+        <a asp-controller="Owner" asp-action="PurchaseRequests"
+           class="owner-action-card">
+            <div class="action-icon green-icon">💌</div>
+            <h3>Buyer Requests</h3>
+            <p>View interested buyers and approve or reject their requests.</p>
+            <span class="action-arrow">Manage Requests →</span>
+        </a>
+
+    </div>
+
+    <div class="owner-bottom-card">
+        <div>
+            <span>💚 A LITTLE REMINDER</span>
+            <h2>Take care of your scooty, and it will take care of you!</h2>
+            <p>Stay updated with your documents and regular maintenance.</p>
+        </div>
+        <div class="owner-bottom-emoji">🌸</div>
+    </div>
+
+</section>

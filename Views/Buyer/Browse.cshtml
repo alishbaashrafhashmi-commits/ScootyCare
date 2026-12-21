@@ -1,0 +1,109 @@
+﻿@model IEnumerable<Scotty_Care.Models.Scooty>
+
+@{
+    ViewData["Title"] = "Browse Scooties";
+}
+
+<style>
+    .browse-wrap {
+        background: #FFF7ED;
+        padding: 35px 20px;
+        border-radius: 20px;
+    }
+
+    .browse-title {
+        color: #285B43;
+        font-weight: 800;
+    }
+
+    .scooty-card {
+        background: white;
+        border: 1px solid #f0e4dc;
+        border-radius: 18px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 7px 22px rgba(40,91,67,.07);
+    }
+
+        .scooty-card h4 {
+            color: #285B43;
+            font-weight: 750;
+        }
+
+    .browse-btn {
+        background: #285B43;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .browse-btn:hover {
+            background: #762D48;
+            color: white;
+        }
+
+    .sale-tag {
+        background: #e3f1e4;
+        color: #285B43;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+</style>
+
+<div class="browse-wrap">
+    <h1 class="browse-title mb-2">🛵 Explore Scooties</h1>
+    <p class="text-muted mb-4">Find a scooty that matches your needs.</p>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form asp-action="Browse" method="get" class="row g-2 mb-4">
+        <div class="col-md-9">
+            <input type="text" name="search" value="@ViewBag.Search"
+                   class="form-control form-control-lg"
+                   placeholder="Search by company, model or registration number..." />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="browse-btn w-100 border-0">
+                Search Scooties
+            </button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        @if (Model.Any())
+        {
+            @foreach (var scooty in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="scooty-card">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="sale-tag">Available for Sale</span>
+                            <span>💚</span>
+                        </div>
+
+                        <h4>@scooty.Company @scooty.Model</h4>
+                        <p class="text-muted mb-2">Registration: @scooty.RegistrationNumber</p>
+                        <p class="mb-1"><strong>Year:</strong> @scooty.Year</p>
+                        <p class="mb-1"><strong>Color:</strong> @(scooty.Color ?? "Not specified")</p>
+                        <p class="mb-3"><strong>Mileage:</strong> @scooty.CurrentMileage</p>
+
+                        <a asp-action="Details" asp-route-id="@scooty.Id"
+                           class="browse-btn">View Details</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <h4 class="text-muted">No scooties found 🛵</h4>
+                <p>Try another search or check back later.</p>
+            </div>
+        }
+    </div>
+</div>

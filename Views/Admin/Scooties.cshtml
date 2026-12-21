@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Scotty_Care.Models.Scooty>
+
+@{
+    ViewData["Title"] = "Manage Scooties";
+}
+
+<div class="container py-5">
+    <h2 style="color:#285B43;font-weight:800;">🛵 Manage Scooties</h2>
+    <p class="text-muted">View, search and manage all registered scooties.</p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form asp-action="Scooties" method="get" class="d-flex gap-2 mb-4">
+        <input name="search" value="@ViewBag.Search"
+               class="form-control" placeholder="Registration, company or model..." />
+        <button class="btn btn-success">Search</button>
+        <a asp-action="Scooties" class="btn btn-outline-secondary">Reset</a>
+    </form>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead style="background:#285B43;color:white;">
+                    <tr>
+                        <th>Registration</th>
+                        <th>Company</th>
+                        <th>Model</th>
+                        <th>Year</th>
+                        <th>Owner</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.RegistrationNumber</td>
+                            <td>@s.Company</td>
+                            <td>@s.Model</td>
+                            <td>@s.Year</td>
+                            <td>@(s.Owner?.Email ?? "N/A")</td>
+                            <td>@s.SaleStatus</td>
+                            <td>
+                                <a asp-action="EditScooty" asp-route-id="@s.Id"
+                                   class="btn btn-sm btn-success">Edit</a>
+
+                                <form asp-action="DeleteScooty" method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Delete this scooty and its related records?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@s.Id" />
+                                    <button class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="7" class="text-center p-4">No scooties found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn mt-4"
+       style="background:#762D48;color:white;">← Dashboard</a>
+</div>

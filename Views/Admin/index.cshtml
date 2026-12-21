@@ -1,0 +1,527 @@
+﻿@using Scotty_Care.Models
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var scooties = ViewBag.RecentScooties as IEnumerable<Scooty>;
+}
+
+<section class="admin-dashboard">
+
+    <!-- WELCOME SECTION -->
+    <div class="admin-welcome">
+        <div class="admin-welcome-content">
+            <span class="admin-welcome-label">💚 SCOOTYCARE ADMIN PANEL</span>
+
+            <h1>Welcome to Your Dashboard!</h1>
+
+            <p>Manage your ScootyCare platform with ease.</p>
+
+            @if (User.IsInRole("Owner"))
+            {
+                <a asp-controller="Owner"
+                   asp-action="Index"
+                   class="admin-switch-btn">
+                    🛵 Switch to Owner Dashboard →
+                </a>
+            }
+        </div>
+
+        <div class="admin-welcome-decoration">🛵</div>
+        <span class="admin-sparkle sparkle-one">✦</span>
+        <span class="admin-sparkle sparkle-two">✧</span>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="admin-stats">
+
+        <div class="admin-stat stat-green">
+            <div class="admin-stat-icon">👥</div>
+            <h3>Total Users</h3>
+            <h2>@ViewBag.TotalUsers</h2>
+            <p>Registered accounts</p>
+        </div>
+
+        <div class="admin-stat stat-pink">
+            <div class="admin-stat-icon">🛵</div>
+            <h3>Registered Scooties</h3>
+            <h2>@ViewBag.TotalScooties</h2>
+            <p>Platform scooties</p>
+        </div>
+
+        <div class="admin-stat stat-beige">
+            <div class="admin-stat-icon">👤</div>
+            <h3>Scooty Owners</h3>
+            <h2>@ViewBag.OwnerCount</h2>
+            <p>Registered owners</p>
+        </div>
+
+        <div class="admin-stat stat-rose">
+            <div class="admin-stat-icon">🛍️</div>
+            <h3>Buyers</h3>
+            <h2>@ViewBag.BuyerCount</h2>
+            <p>Registered buyers</p>
+        </div>
+
+        <div class="admin-stat stat-sage">
+            <div class="admin-stat-icon">🔧</div>
+            <h3>Total Services</h3>
+            <h2>@ViewBag.TotalServices</h2>
+            <p>Service records</p>
+        </div>
+
+    </div>
+
+    <!-- USER MANAGEMENT -->
+    <div class="admin-management-card">
+        <div class="admin-management-info">
+            <div class="admin-section-icon">👥</div>
+            <div>
+                <h2>User Management</h2>
+                <p>View and manage all registered ScootyCare users.</p>
+            </div>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="admin-users-btn">
+            Manage Users →
+        </a>
+    </div>
+
+    <!-- PLATFORM MANAGEMENT -->
+    <div class="admin-management-card">
+        <div class="admin-management-info">
+            <div class="admin-section-icon platform-icon">⚙️</div>
+            <div>
+                <h2>Platform Management</h2>
+                <p>Manage scooties, service records and platform reports.</p>
+            </div>
+        </div>
+
+        <div class="admin-management-actions">
+            <a asp-action="Scooties" class="admin-users-btn">Manage Scooties</a>
+            <a asp-action="Services" class="admin-users-btn">Manage Services</a>
+            <a asp-action="Reports" class="admin-users-btn">View Reports</a>
+        </div>
+    </div>
+
+    <!-- RECENT SCOOTIES -->
+    <div class="admin-table-card">
+
+        <div class="admin-table-heading">
+            <div class="admin-section-icon">🛵</div>
+            <div>
+                <h2>Recently Registered Scooties</h2>
+                <p>Latest scooties added to the platform.</p>
+            </div>
+        </div>
+
+        @if (scooties != null && scooties.Any())
+        {
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Registration</th>
+                            <th>Company</th>
+                            <th>Model</th>
+                            <th>Year</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var scooty in scooties)
+                        {
+                            <tr>
+                                <td>@scooty.RegistrationNumber</td>
+                                <td>@scooty.Company</td>
+                                <td>@scooty.Model</td>
+                                <td>@scooty.Year</td>
+                                <td>@(scooty.Owner?.Email ?? "N/A")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="admin-empty-message">No scooties registered yet. 💚</p>
+        }
+
+    </div>
+
+</section>
+
+<style>
+    .admin-dashboard {
+        --admin-green: #285B43;
+        --admin-sage: #A8C9A5;
+        --admin-maroon: #762D48;
+        --admin-pink: #E8B9C4;
+        --admin-cream: #FFF7ED;
+        --admin-text: #51464A;
+background: var(--admin-cream);
+        padding: 38px 4%;
+        min-height: 100vh;
+        color: var(--admin-text);
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    /* WELCOME */
+
+    .admin-welcome {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(120deg, #E5EFE3, #F7E8E9);
+        border: 1px solid #E7DDD5;
+        border-radius: 28px;
+        padding: 42px;
+        margin-bottom: 32px;
+        box-shadow: 0 8px 25px rgba(40, 91, 67, .06);
+    }
+
+    .admin-welcome-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .admin-welcome-label {
+        display: inline-block;
+        color: var(--admin-maroon);
+        background: rgba(255,255,255,.65);
+        padding: 8px 14px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .admin-welcome h1 {
+        color: var(--admin-green);
+        font-size: clamp(27px, 3vw, 38px);
+        font-weight: 800;
+        margin: 17px 0 9px;
+    }
+
+    .admin-welcome p {
+        color: #71636A;
+        margin-bottom: 0;
+        font-size: 15px;
+    }
+
+    .admin-welcome-decoration {
+        font-size: 85px;
+        background: rgba(255,255,255,.55);
+        border: 1px solid rgba(255,255,255,.8);
+        width: 145px;
+        height: 145px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 40px;
+        transform: rotate(5deg);
+        box-shadow: 0 10px 25px rgba(40,91,67,.07);
+    }
+
+    .admin-sparkle {
+        position: absolute;
+        color: #A5B98D;
+        font-size: 27px;
+    }
+
+    .sparkle-one {
+        right: 24%;
+        top: 25px;
+    }
+
+    .sparkle-two {
+        right: 8%;
+        bottom: 22px;
+    }
+
+    .admin-switch-btn {
+        display: inline-block;
+        margin-top: 23px;
+        background: white;
+        color: var(--admin-green) !important;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 13px;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(40,91,67,.07);
+        transition: .25s ease;
+    }
+
+    .admin-switch-btn:hover {
+        background: var(--admin-green);
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+    /* STATISTICS */
+
+    .admin-stats {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 17px;
+        margin-bottom: 32px;
+    }
+
+    .admin-stat {
+        padding: 23px 20px;
+        border-radius: 22px;
+        border: 1px solid rgba(40,91,67,.07);
+        box-shadow: 0 7px 20px rgba(40,91,67,.045);
+        transition: .25s ease;
+    }
+
+    .admin-stat:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(40,91,67,.09);
+    }
+
+    .stat-green {
+        background: #EAF1E7;
+    }
+
+    .stat-pink {
+        background: #F7E9EB;
+    }
+
+    .stat-beige {
+        background: #F4EBDD;
+    }
+
+    .stat-rose {
+        background: #F3E5E8;
+    }
+
+    .stat-sage {
+        background: #E4EDE3;
+    }
+
+    .admin-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 49px;
+        height: 49px;
+        border-radius: 16px;
+        background: rgba(255,255,255,.75);
+        font-size: 25px;
+        margin-bottom: 17px;
+    }
+
+    .admin-stat h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #71636A;
+        margin-bottom: 8px;
+    }
+
+    .admin-stat h2 {
+        color: var(--admin-green);
+        font-size: 31px;
+        font-weight: 800;
+        margin: 0 0 5px;
+    }
+
+    .admin-stat p {
+        font-size: 11px;
+        color: #887B7D;
+        margin: 0;
+    }
+
+    /* MANAGEMENT CARDS */
+
+    .admin-management-card {
+        background: #FFFEFC;
+        border: 1px solid #EEE3DB;
+        border-radius: 23px;
+        padding: 25px 28px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        box-shadow: 0 6px 20px rgba(40,91,67,.04);
+    }
+
+    .admin-management-info,
+    .admin-table-heading {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .admin-section-icon {
+        flex-shrink: 0;
+        width: 54px;
+        height: 54px;
+        border-radius: 17px;
+        background: #EAF1E7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .platform-icon {
+        background: #F5E8EA;
+    }
+
+    .admin-management-card h2,
+    .admin-table-card h2 {
+        color: var(--admin-green);
+        font-size: 20px;
+        font-weight: 800;
+        margin: 0 0 7px;
+    }
+
+    .admin-management-card p,
+    .admin-table-card > p,
+    .admin-table-heading p {
+        color: #887B7D;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .admin-management-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .admin-users-btn {
+        display: inline-block;
+        background: var(--admin-green);
+        color: white !important;
+        text-decoration: none !important;
+        padding: 12px 19px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .25s ease;
+    }
+
+    .admin-users-btn:hover {
+        background: var(--admin-maroon);
+        transform: translateY(-2px);
+        color: white !important;
+    }
+
+    /* TABLE */
+
+    .admin-table-card {
+        background: #FFFEFC;
+        border: 1px solid #EEE3DB;
+        border-radius: 24px;
+        padding: 27px;
+        box-shadow: 0 7px 22px rgba(40,91,67,.05);
+    }
+
+    .admin-table-heading {
+        margin-bottom: 22px;
+    }
+
+    .admin-table {
+        margin-bottom: 0;
+        min-width: 600px;
+        vertical-align: middle;
+    }
+
+    .admin-table thead th {
+        background: #EAF1E7;
+        color: var(--admin-green);
+        font-size: 12px;
+        font-weight: 800;
+        border-bottom: 1px solid #DCE8D8;
+        padding: 15px;
+    }
+
+    .admin-table tbody td {
+        color: #65585D;
+        font-size: 13px;
+        padding: 15px;
+        border-color: #F0E9E3;
+    }
+
+    .admin-table tbody tr:hover {
+        background: #FAF6F0;
+    }
+
+    .admin-empty-message {
+        background: #F4F0E9;
+        padding: 17px;
+        border-radius: 13px;
+        color: var(--admin-green);
+    }
+
+    /* RESPONSIVE */
+
+    @@media (max-width: 1100px) {
+        .admin-stats {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 700px) {
+        .admin-dashboard {
+            padding: 22px 15px;
+        }
+
+        .admin-welcome {
+            padding: 27px 23px;
+        }
+
+        .admin-welcome-decoration {
+            width: 80px;
+            height: 80px;
+            font-size: 43px;
+            border-radius: 24px;
+        }
+
+        .admin-stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .admin-stat {
+            padding: 18px 15px;
+        }
+
+        .admin-management-card {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 21px;
+        }
+
+        .admin-management-actions {
+            width: 100%;
+        }
+
+        .admin-users-btn {
+            text-align: center;
+        }
+
+        .admin-table-card {
+            padding: 18px;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .admin-welcome-decoration {
+            display: none;
+        }
+
+        .admin-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

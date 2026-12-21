@@ -1,0 +1,374 @@
+﻿
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-6 hero-content">
+
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    YOUR RIDE, YOUR LIFESTYLE
+                </div>
+
+                <h1>
+                    Ride Smart.
+                    <span>Live Free.</span>
+                    Stay Ahead.
+                </h1>
+
+                <p class="hero-description">
+                    Your scooty deserves more than just a ride.
+                    Manage, maintain and make every journey count
+                    with your all-in-one scooty companion.
+                </p>
+
+                <div class="hero-buttons">
+                    <a asp-controller="Account" asp-action="Register"
+                       class="btn btn-hero-primary">
+                        Get Started <span>→</span>
+                    </a>
+
+                    <a href="#features" class="btn btn-hero-secondary">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-avatars">
+                        <span>🏍️</span>
+                        <span>🛵</span>
+                        <span>✨</span>
+                    </div>
+                    <div>
+                        <strong>Everything in one place</strong>
+                        <small>Your scooty. Your control.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="hero-image-wrapper">
+
+                    <div class="hero-image-glow"></div>
+
+                    <div class="hero-floating-card floating-top">
+                        <span>✨</span>
+                        <div>
+                            <strong>Ride in style</strong>
+                            <small>Make every journey count</small>
+                        </div>
+                    </div>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85"
+                        alt="Stylish motorcycle on the road"
+                        class="hero-scooty-image" />
+
+                    <div class="hero-image-label">
+                        <span>YOUR JOURNEY</span>
+                        <strong>Starts Here.</strong>
+                    </div>
+
+                    <div class="hero-floating-card floating-bottom">
+                        <span>💛</span>
+                        <div>
+                            <strong>Care made simple</strong>
+                            <small>Smart scooty management</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-decoration decoration-one"></div>
+    <div class="hero-decoration decoration-two"></div>
+</section>
+
+
+<!-- MINI HIGHLIGHTS -->
+<section class="highlight-strip">
+    <div class="container">
+        <div class="row text-center gy-3">
+
+            <div class="col-6 col-md-3">
+                <span>🛵</span>
+                <strong>Scooty Records</strong>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <span>🧾</span>
+                <strong>Digital Documents</strong>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <span>🔧</span>
+                <strong>Service Tracking</strong>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <span>📊</span>
+                <strong>Mileage History</strong>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">THE SCOOTYCARE EXPERIENCE</span>
+
+            <h2>
+                Everything your scooty needs.
+                <span>All in one place.</span>
+            </h2>
+
+            <p>
+                Less paperwork, less stress and more time
+                enjoying the ride.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card feature-card-yellow">
+                    <div class="feature-icon">🛵</div>
+                    <span class="feature-number">01</span>
+                    <h4>Scooty Management</h4>
+                    <p>
+                        Register and manage your scooty details
+                        with your personal account.
+                    </p>
+                    <a asp-controller="Account" asp-action="Register">
+                        Get Started →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card feature-card-purple">
+                    <div class="feature-icon">📈</div>
+                    <span class="feature-number">02</span>
+                    <h4>Mileage Tracking</h4>
+                    <p>
+                        Keep track of mileage records and
+                        monitor your scooty's performance.
+                    </p>
+                    <a asp-controller="Account" asp-action="Register">
+                        Get Started →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card feature-card-green">
+                    <div class="feature-icon">📁</div>
+                    <span class="feature-number">03</span>
+                    <h4>Digital Documents</h4>
+                    <p>
+                        Keep important scooty documents
+                        organized and easy to access.
+                    </p>
+                    <a asp-controller="Account" asp-action="Register">
+                        Get Started →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card feature-card-pink">
+                    <div class="feature-icon">🔧</div>
+                    <span class="feature-number">04</span>
+                    <h4>Service Records</h4>
+                    <p>
+                        Maintain service and repair history
+                        to keep your ride in great shape.
+                    </p>
+                    <a asp-controller="Account" asp-action="Register">
+                        Get Started →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-6">
+
+                <div class="about-visual">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85"
+                        alt="Scooty lifestyle"
+                        class="about-image" />
+
+                    <div class="about-sticker">
+                        <span>💛</span>
+                        <strong>Ride more.</strong>
+                        <strong>Worry less.</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 about-content">
+
+                <span class="section-eyebrow">A LITTLE ABOUT US</span>
+
+                <h2>
+                    Your scooty life,
+                    <span>made easier.</span>
+                </h2>
+
+                <p>
+                    ScootyCare is designed to make scooty ownership
+                    simple, organized and convenient.
+                </p>
+
+                <p>
+                    From registration and mileage to documents,
+                    maintenance and ownership management,
+                    everything comes together in one smart platform.
+                </p>
+
+                <div class="about-points">
+
+                    <div>
+                        <span>✓</span>
+                        Easy scooty record management
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Organized service and repair history
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Convenient document management
+                    </div>
+
+                </div>
+
+                <a asp-controller="Account" asp-action="Register"
+                   class="btn btn-hero-primary mt-3">
+                    Start Your Journey →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="steps-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-eyebrow">SIMPLE AS 1, 2, 3</span>
+
+            <h2>
+                Your journey starts
+                <span>in three steps.</span>
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-emoji">👤</div>
+                    <h4>Create Your Account</h4>
+                    <p>Sign up and become part of the ScootyCare community.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-emoji">🛵</div>
+                    <h4>Register Your Scooty</h4>
+                    <p>Add your scooty details and organize its information.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-emoji">💛</div>
+                    <h4>Enjoy Smart Management</h4>
+                    <p>Manage your records, documents and maintenance.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="cta-section" id="contact">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-decoration">✦</div>
+
+            <span>READY FOR A SMARTER RIDE?</span>
+
+            <h2>
+                Your scooty deserves
+                <br />
+                a little <em>extra care.</em>
+            </h2>
+
+            <p>
+                Join ScootyCare and make every ride
+                a little more organized.
+            </p>
+
+            <a asp-controller="Account" asp-action="Register"
+               class="btn cta-button">
+                Let's Get Started →
+            </a>
+
+        </div>
+
+    </div>
+</section>
